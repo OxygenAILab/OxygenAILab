@@ -1,6 +1,6 @@
 :root {
-  --bg: #f7f7f5;
-  --bg-alt: #efefec;
+  --bg: #ffffff;
+  --bg-alt: #f7f7f7;
   --white: #fff;
   --ink: #16181d;
   --ink-2: rgba(22, 24, 29, .64);
@@ -212,7 +212,7 @@ h3 {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(247, 247, 245, .9);
+  background: rgba(255, 255, 255, .94);
   backdrop-filter: blur(16px) saturate(160%);
   -webkit-backdrop-filter: blur(16px) saturate(160%);
   border-bottom: 1px solid var(--border);
@@ -1521,8 +1521,8 @@ a:focus-visible,
 
 /* Family v2 preview (2026-11-10): shared 12-column editorial rhythm. */
 :root {
-  --bg: #f6f5f1;
-  --bg-alt: #eeece7;
+  --bg: #ffffff;
+  --bg-alt: #f7f7f7;
   --white: #fff;
   --ink: #141719;
   --ink-2: rgba(20, 23, 25, .68);

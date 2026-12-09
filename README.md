@@ -89,7 +89,7 @@ docs/                   GitHub Pages 的实际发布目录，见下节
 
 **设计系统**
 
-- `:root` 令牌整体重估：`--bg: #f7f7f5`、`--bg-alt: #efefec`、`--border: #e3e2de`、`--brand: #0a6b60`，圆角收敛为 8/16/24 三档。
+- `:root` 令牌整体重估：`--bg: #ffffff`、`--bg-alt: #f7f7f7`、`--border: #e3e2de`、`--brand: #0a6b60`，圆角收敛为 8/16/24 三档。
 - 删除 `.section.dark` 整屏深色叙事区（原 `#141414`，是「滚动到某处突然变黑」的根因）。深色现在只允许出现在页脚与 ≤5% 面积的小面板。
 - 区块之间改用 `border-top: 1px solid var(--border)` 分隔，不再靠底色切换；卡片改白底 + 描边，阴影只保留 hover 反馈。
 - eyebrow 改灰色小字，品牌色只留给链接、tag、按钮 hover、图表高亮与主视觉光核，取消第二个强调色（原 `tag peri`）。
