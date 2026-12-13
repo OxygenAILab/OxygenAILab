@@ -1,75 +1,273 @@
-import { siteConfig } from "../config";
-import { useI18n } from "../i18n";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { ArrowUp } from "lucide-react";
 import type { Localized } from "../data/content";
+import { useI18n } from "../i18n";
 import HeroArtwork from "./HeroArtwork";
-import { DepthVisual } from "./SplitArtwork";
+import NoiseCover from "./NoiseCover";
+import { siteConfig } from "../config";
+import type { CoverCategory } from "../lib/noiseCover";
 
-type Item = { title: Localized; copy: Localized };
+type Story = {
+  title: Localized;
+  category: Localized;
+  date?: string;
+  href: string;
+  coverLabel: string;
+  coverCategory: CoverCategory;
+};
 
-const capabilities: Item[] = [
+const promptHints = {
+  zh: [
+    "了解 Prima 如何拆解长任务",
+    "查看 OxygenAI 最新研究进展",
+    "比较 Prima 各档套餐与积分",
+    "了解 OxygenVeriflow 的年龄区间识别",
+    "前往 Nothing Platform 接入 API",
+  ],
+  en: [
+    "See how Prima breaks down long tasks",
+    "Explore the latest OxygenAI research",
+    "Compare Prima plans and credits",
+    "Learn about OxygenVeriflow age-range detection",
+    "Connect an app through Nothing Platform",
+  ],
+} as const;
+
+const leadStory: Story = {
+  title: { zh: "隆重介绍 Mnemosyne 技术", en: "Introducing Mnemosyne" },
+  category: { zh: "研究", en: "Research" },
+  href: "/index/introducing-mnemosyne/",
+  coverLabel: "Mnemosyne",
+  coverCategory: "research",
+};
+
+const featureStories: Story[] = [
   {
-    title: { zh: "复杂度感知", en: "Complexity sensing" },
-    copy: {
-      zh: "判断一个请求是只需轻响应，还是需要多轮验证、上下文回看与计划修正。",
-      en: "Determine whether a request needs a light response or multi-round verification, context review, and plan correction.",
-    },
+    title: { zh: "Thanatos 开始投入实验", en: "Thanatos enters experimentation" },
+    category: { zh: "研究", en: "Research" },
+    date: "2026年12月03日",
+    href: "/index/thanatos-prometheus/",
+    coverLabel: "Thanatos",
+    coverCategory: "research",
   },
   {
-    title: { zh: "分层记忆", en: "Layered memory" },
-    copy: {
-      zh: "把偏好、项目状态、关键决策和失败教训分层组织，减少反复交代。",
-      en: "Organize preferences, project state, decisions, and lessons in layers to reduce repeated explanations.",
-    },
+    title: { zh: "Prima 公测即将开始", en: "Prima beta is opening soon" },
+    category: { zh: "产品", en: "Product" },
+    date: "2026年12月11日",
+    href: siteConfig.productUrl,
+    coverLabel: "Prima",
+    coverCategory: "product",
   },
   {
-    title: { zh: "执行一致性", en: "Execution consistency" },
-    copy: {
-      zh: "在长任务里保持目标、约束和已确认事实的一致，降低连带修改风险。",
-      en: "Keep goals, constraints, and confirmed facts aligned in long tasks to reduce collateral change risk.",
-    },
+    title: { zh: "OxygenVeriflow 新增生物年龄区间识别", en: "OxygenVeriflow adds biological age-range detection" },
+    category: { zh: "产品", en: "Product" },
+    date: "2026年11月30日",
+    href: "/developers/",
+    coverLabel: "OV",
+    coverCategory: "product",
   },
 ];
 
-const steps: Item[] = [
+const latestUpdates: Story[] = [
   {
-    title: { zh: "01 · 真实任务", en: "01 · Real tasks" },
-    copy: {
-      zh: "从多文件工程、数据分析和长文档工作出发，观察用户在哪里失去上下文。",
-      en: "Start with multi-file engineering, data analysis, and long documents to see where users lose context.",
-    },
+    title: { zh: "我们正在建立自己的训练数据集和训练路径", en: "Building our own training datasets and training path" },
+    category: { zh: "研究", en: "Research" },
+    date: "2026年12月12日",
+    href: "/progress/",
+    coverLabel: "Research",
+    coverCategory: "research",
   },
   {
-    title: { zh: "02 · 产品验证", en: "02 · Product validation" },
-    copy: {
-      zh: "通过 Prima 的调研、共创与试用反馈，确认哪些认知能力值得进入模型层。",
-      en: "Use Prima research, co-creation, and trial feedback to confirm which cognitive capabilities belong at the model layer.",
-    },
+    title: { zh: "Nothing Platform (SG) 已支持 GPT 6.3 Astra!", en: "Nothing Platform (SG) now supports GPT 6.3 Astra" },
+    category: { zh: "产品", en: "Product" },
+    date: "2026年12月11日",
+    href: siteConfig.nothingPlatformUrl,
+    coverLabel: "Nothing",
+    coverCategory: "product",
   },
   {
-    title: { zh: "03 · 模型内化", en: "03 · Model internalization" },
-    copy: {
-      zh: "验证出结论之后，再看哪些该写进 OxygenDCM 的架构规划。",
-      en: "After validation, decide what belongs in OxygenDCM's architecture plan.",
-    },
+    title: { zh: "Prima 公测即将开始", en: "Prima beta is opening soon" },
+    category: { zh: "产品", en: "Product" },
+    date: "2026年12月11日",
+    href: siteConfig.productUrl,
+    coverLabel: "Prima",
+    coverCategory: "product",
+  },
+  {
+    title: { zh: "Prima Beta 测即将开始", en: "Prima beta test is opening soon" },
+    category: { zh: "产品", en: "Product" },
+    date: "2026年12月06日",
+    href: siteConfig.productUrl,
+    coverLabel: "Beta",
+    coverCategory: "product",
+  },
+  {
+    title: { zh: "Thanatos 开始投入实验", en: "Thanatos enters experimentation" },
+    category: { zh: "研究", en: "Research" },
+    date: "2026年12月03日",
+    href: "/index/thanatos-prometheus/",
+    coverLabel: "Thanatos",
+    coverCategory: "research",
+  },
+  {
+    title: { zh: "OxygenVeriflow 新增生物年龄区间识别", en: "OxygenVeriflow adds biological age-range detection" },
+    category: { zh: "产品", en: "Product" },
+    date: "2026年11月30日",
+    href: "/developers/",
+    coverLabel: "OV",
+    coverCategory: "product",
   },
 ];
+
+const latestResearch: Story = {
+  title: { zh: "Thanatos 开始投入实验", en: "Thanatos enters experimentation" },
+  category: { zh: "研究", en: "Research" },
+  date: "2026年12月03日",
+  href: "/index/thanatos-prometheus/",
+  coverLabel: "Thanatos",
+  coverCategory: "research",
+};
+
+function StoryMeta({ story, locale }: { story: Story; locale: "zh" | "en" }) {
+  return (
+    <p className="story-meta">
+      <span>{story.category[locale]}</span>
+      {story.date ? <time>{story.date}</time> : null}
+    </p>
+  );
+}
+
+function Placeholder({
+  className = "",
+  label,
+  category,
+}: {
+  className?: string;
+  label: string;
+  category: CoverCategory;
+}) {
+  return <NoiseCover className={`story-placeholder ${className}`.trim()} label={label} title={label} category={category} />;
+}
 
 export function Hero() {
-  const { t } = useI18n();
+  const { locale } = useI18n();
+  const [prompt, setPrompt] = useState("");
+  const [hintIndex, setHintIndex] = useState(0);
+  const [hintVisible, setHintVisible] = useState(true);
+  const promptFormRef = useRef<HTMLFormElement | null>(null);
+  const pointerFrameRef = useRef(0);
+  const promptReady = prompt.trim().length > 0;
+
+  useEffect(() => () => window.cancelAnimationFrame(pointerFrameRef.current), []);
+
+  useEffect(() => {
+    setHintIndex(0);
+    setHintVisible(true);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let hideTimer = 0;
+    let swapTimer = 0;
+    const rotate = () => {
+      hideTimer = window.setTimeout(() => {
+        setHintVisible(false);
+        swapTimer = window.setTimeout(() => {
+          setHintIndex((index) => (index + 1) % promptHints[locale].length);
+          setHintVisible(true);
+          rotate();
+        }, 180);
+      }, 3200);
+    };
+    rotate();
+
+    return () => {
+      window.clearTimeout(hideTimer);
+      window.clearTimeout(swapTimer);
+    };
+  }, [locale]);
+
+  const trackPromptPointer = (event: ReactPointerEvent<HTMLFormElement>) => {
+    if (event.pointerType !== "mouse") return;
+    const form = event.currentTarget;
+    const { clientX, clientY } = event;
+    window.cancelAnimationFrame(pointerFrameRef.current);
+    pointerFrameRef.current = window.requestAnimationFrame(() => {
+      const rect = form.getBoundingClientRect();
+      form.style.setProperty("--pointer-x", `${clientX - rect.left}px`);
+      form.style.setProperty("--pointer-y", `${clientY - rect.top}px`);
+    });
+  };
+
+  const resetPromptPointer = () => {
+    window.cancelAnimationFrame(pointerFrameRef.current);
+    promptFormRef.current?.style.removeProperty("--pointer-x");
+    promptFormRef.current?.style.removeProperty("--pointer-y");
+  };
 
   return (
-    <section className="hero" id="hero" aria-labelledby="hero-title">
+    <section className="hero hero-prompt" id="hero" aria-labelledby="hero-title">
       <HeroArtwork />
       <div className="container">
-        <div className="hero-inner reveal">
-          <p className="eyebrow">Oxygen AI</p>
-          <h1 id="hero-title">{t("oxygen.slogan")}</h1>
-          <p className="hero-sub">{t("hero.sub")}</p>
-          <div className="hero-actions">
-            <a className="button primary" href={siteConfig.productUrl} target="_blank" rel="noopener noreferrer">
-              {t("cta.learnPrima")}
+        <div className="prompt-inner reveal">
+          <h1 id="hero-title">{locale === "zh" ? "有什么可以帮忙的？" : "What can I help with?"}</h1>
+          <form
+            ref={promptFormRef}
+            className={`prompt-form${promptReady ? " is-ready" : ""}`}
+            onSubmit={(event) => {
+              event.preventDefault();
+              if (!promptReady) {
+                document.getElementById("hero-prompt")?.focus();
+                return;
+              }
+              window.location.assign(siteConfig.productUrl);
+            }}
+            onPointerMove={trackPromptPointer}
+            onPointerLeave={resetPromptPointer}
+          >
+            <label className="visually-hidden" htmlFor="hero-prompt">
+              {locale === "zh" ? "告诉 Prima 你的任务" : "Tell Prima about your task"}
+            </label>
+            <textarea
+              id="hero-prompt"
+              name="prompt"
+              rows={2}
+              autoComplete="off"
+              value={prompt}
+              onChange={(event) => setPrompt(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" && !event.shiftKey) {
+                  event.preventDefault();
+                  event.currentTarget.form?.requestSubmit();
+                }
+              }}
+            />
+            {!prompt ? (
+              <span
+                className={`prompt-example${hintVisible ? " is-visible" : ""}`}
+                aria-hidden="true"
+              >
+                {promptHints[locale][hintIndex]}
+              </span>
+            ) : null}
+            <button
+              type="submit"
+              aria-label={locale === "zh" ? "发送并前往 Prima" : "Send and open Prima"}
+              aria-disabled={!promptReady}
+            >
+              <ArrowUp aria-hidden="true" strokeWidth={1.8} />
+            </button>
+          </form>
+          <div className="prompt-chips">
+            <a href={siteConfig.productUrl} target="_blank" rel="noopener noreferrer">
+              {locale === "zh" ? "了解 Prima" : "Explore Prima"}
             </a>
-            <a className="button ghost" href="#model">{t("cta.modelPlan")}</a>
+            <a href={siteConfig.productUrl} target="_blank" rel="noopener noreferrer">
+              {locale === "zh" ? "与 Prima 对话" : "Talk to Prima"}
+            </a>
+            <a href="/research/">{locale === "zh" ? "研究" : "Research"}</a>
+            <a href={siteConfig.nothingPlatformUrl} target="_blank" rel="noopener noreferrer">
+              API 平台
+            </a>
+            <a href="/model/">{locale === "zh" ? "更多" : "More"}</a>
           </div>
         </div>
       </div>
@@ -79,42 +277,80 @@ export function Hero() {
 
 export function Products() {
   const { locale } = useI18n();
+  const leadRef = useRef<HTMLElement | null>(null);
+  const sideListRef = useRef<HTMLDivElement | null>(null);
+  const [sideScrollable, setSideScrollable] = useState(false);
+
+  useEffect(() => {
+    const lead = leadRef.current;
+    const sideList = sideListRef.current;
+    if (!lead || !sideList) return;
+
+    let frame = 0;
+    const sync = () => {
+      frame = 0;
+      if (!window.matchMedia("(min-width: 961px)").matches) {
+        sideList.style.removeProperty("max-height");
+        setSideScrollable(false);
+        return;
+      }
+
+      const availableHeight = Math.max(0, window.innerHeight - 108);
+      const railHeight = Math.min(lead.getBoundingClientRect().height, availableHeight);
+      sideList.style.maxHeight = `${Math.ceil(railHeight)}px`;
+      setSideScrollable(sideList.scrollHeight > sideList.clientHeight + 1);
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(sync);
+    };
+
+    const resizeObserver = new ResizeObserver(schedule);
+    resizeObserver.observe(lead);
+    resizeObserver.observe(sideList);
+    window.addEventListener("resize", schedule);
+    schedule();
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("resize", schedule);
+      resizeObserver.disconnect();
+    };
+  }, [locale]);
 
   return (
-    <section className="section" id="products" aria-labelledby="products-title">
-      <div className="container">
-        <div className="section-head reveal">
-          <p className="eyebrow">{locale === "zh" ? "当前矩阵" : "Current matrix"}</p>
-          <h2 id="products-title">{locale === "zh" ? "产品与模型，共用一条证据链" : "Products and models share one evidence chain"}</h2>
-          <p className="section-copy">
-            {locale === "zh"
-              ? "Oxygen AI 还在早期阶段。我们暂时不铺产品线，先把「哪些能力真的能减少返工」这件事弄明白。"
-              : "Oxygen AI is early. We are not spreading product lines yet; we are establishing which capabilities actually reduce rework."}
-          </p>
-        </div>
-        <div className="card-grid reveal">
-          <article className="card">
-            <p className="tag mint">{locale === "zh" ? "正在打磨" : "In progress"}</p>
-            <h3>Prima</h3>
-            <p>
-              {locale === "zh"
-                ? "面向长项目、长文档与数据分析的 Agent。它探索自适应推理深度、分层长期记忆和更稳定的任务执行。"
-                : "An agent for long projects, documents, and data analysis. It explores adaptive reasoning depth, layered memory, and more stable execution."}
-            </p>
-            <a className="text-link" href={siteConfig.productUrl} target="_blank" rel="noopener noreferrer">
-              {locale === "zh" ? "访问 Prima 官网" : "Open the Prima site"}&nbsp;&rarr;
-            </a>
-          </article>
-          <article className="card">
-            <p className="tag gray">{locale === "zh" ? "规划中" : "Planned"}</p>
-            <h3>{siteConfig.model.name}</h3>
-            <p>
-              {locale === "zh"
-                ? "35B MoE 模型规划，目标是把任务复杂度感知、动态认知深度和长期协作状态放进同一套模型架构。"
-                : "A 35B MoE plan to put task complexity sensing, dynamic cognitive depth, and long-term collaboration state in one model architecture."}
-            </p>
-            <a className="text-link" href="#model">{locale === "zh" ? "了解规划方向" : "See plan direction"}&nbsp;&rarr;</a>
-          </article>
+    <section className="home-stories" id="products" aria-labelledby="stories-title">
+      <div className="container story-layout">
+        <article className="lead-story reveal" ref={leadRef}>
+          <a href={leadStory.href}>
+            <Placeholder className="lead-story-placeholder" label={leadStory.coverLabel} category={leadStory.coverCategory} />
+            <h2 id="stories-title">{leadStory.title[locale]}</h2>
+            <StoryMeta story={leadStory} locale={locale} />
+          </a>
+        </article>
+        <div
+          className={`story-side-list reveal${sideScrollable ? " has-overflow" : ""}`}
+          ref={sideListRef}
+          role={sideScrollable ? "region" : undefined}
+          tabIndex={sideScrollable ? 0 : undefined}
+          aria-label={
+            sideScrollable
+              ? locale === "zh"
+                ? "更多焦点文章"
+                : "More featured stories"
+              : undefined
+          }
+        >
+          {featureStories.map((story) => (
+            <article className="side-story" key={story.title.en}>
+              <a href={story.href}>
+                <Placeholder className="side-story-placeholder" label={story.coverLabel} category={story.coverCategory} />
+                <div>
+                  <h3>{story.title[locale]}</h3>
+                  <StoryMeta story={story} locale={locale} />
+                </div>
+              </a>
+            </article>
+          ))}
         </div>
       </div>
     </section>
@@ -125,35 +361,22 @@ export function Model() {
   const { locale } = useI18n();
 
   return (
-    <section className="section alt" id="model" aria-labelledby="model-title">
+    <section className="home-updates" id="model" aria-labelledby="updates-title">
       <div className="container">
-        <div className="split reveal">
-          <div className="split-copy">
-            <p className="eyebrow">{locale === "zh" ? "模型规划" : "Model plan"}</p>
-            <h2 id="model-title">{siteConfig.model.name}</h2>
-            <p className="lead">
-              {siteConfig.model.parameters} · {locale === "zh" ? siteConfig.model.architecture : "Endogenous dynamic cognitive architecture"}
-            </p>
-            <p>
-              {locale === "zh"
-                ? "「多想几步」不该靠外挂。我们让它回到模型内部：识别任务复杂度，再决定探索的深度、记忆的层次与收敛的时机。"
-                : "Thinking more should not be bolted on. We move it inside the model: sense task complexity, then decide exploration depth, memory layers, and convergence timing."}
-            </p>
-            <div className="spec-grid">
-              <div><span>{locale === "zh" ? "规模" : "Scale"}</span><strong>{siteConfig.model.parameters}</strong></div>
-              <div><span>{locale === "zh" ? "架构重点" : "Architecture focus"}</span><strong>{locale === "zh" ? "动态认知" : "Dynamic cognition"}</strong></div>
-              <div><span>{locale === "zh" ? "阶段" : "Stage"}</span><strong>{locale === "zh" ? siteConfig.model.status : "Planned"}</strong></div>
-            </div>
-          </div>
-          <figure className="split-visual">
-            <DepthVisual />
-          </figure>
+        <div className="home-section-head reveal">
+          <h2 id="updates-title">{locale === "zh" ? "最新动态" : "Latest updates"}</h2>
+          <a href="/news/product-releases/">{locale === "zh" ? "查看更多" : "View all"}</a>
         </div>
-        <div className="card-grid reveal">
-          {capabilities.map((item) => (
-            <article className="card" key={item.title.en}>
-              <h3>{item.title[locale]}</h3>
-              <p>{item.copy[locale]}</p>
+        <div className="updates-grid reveal">
+          {latestUpdates.map((story) => (
+            <article className="update-card" key={`${story.title.en}-${story.date}`}>
+              <a href={story.href}>
+                <Placeholder className="update-placeholder" label={story.coverLabel} category={story.coverCategory} />
+                <div>
+                  <h3>{story.title[locale]}</h3>
+                  <StoryMeta story={story} locale={locale} />
+                </div>
+              </a>
             </article>
           ))}
         </div>
@@ -166,19 +389,24 @@ export function Approach() {
   const { locale } = useI18n();
 
   return (
-    <section className="section" id="approach" aria-labelledby="approach-title">
+    <section className="home-research" id="approach" aria-labelledby="research-title">
       <div className="container">
-        <div className="section-head reveal">
-          <p className="eyebrow">{locale === "zh" ? "方法" : "Approach"}</p>
-          <h2 id="approach-title">{locale === "zh" ? "让长任务回到秩序" : "Restore order to long tasks"}</h2>
+        <div className="home-section-head reveal">
+          <h2 id="research-title">{locale === "zh" ? "最新研究" : "Latest research"}</h2>
+          <a href="/research/index/">
+            {locale === "zh" ? "查看全部" : "View all"}
+          </a>
         </div>
-        <div className="timeline">
-          {steps.map((step) => (
-            <div className="timeline-item reveal" key={step.title.en}>
-              <h3>{step.title[locale]}</h3>
-              <p>{step.copy[locale]}</p>
-            </div>
-          ))}
+        <div className="research-grid reveal">
+          <article className="research-card">
+            <a href={latestResearch.href}>
+              <Placeholder className="research-placeholder" label={latestResearch.coverLabel} category={latestResearch.coverCategory} />
+              <div className="research-card-copy">
+                <h3>{latestResearch.title[locale]}</h3>
+                <StoryMeta story={latestResearch} locale={locale} />
+              </div>
+            </a>
+          </article>
         </div>
       </div>
     </section>
@@ -189,20 +417,18 @@ export function About() {
   const { locale } = useI18n();
 
   return (
-    <section className="cta-section" id="about" aria-labelledby="about-title">
-      <div className="container reveal" style={{textAlign: "center"}}>
-        <p className="eyebrow">{locale === "zh" ? "关于 Oxygen AI" : "About Oxygen AI"}</p>
-        <h2 id="about-title">{locale === "zh" ? "把复杂留给系统，把秩序还给你。" : "Leave complexity to the system; return order to you."}</h2>
-        <p className="section-copy">
-          {locale === "zh"
-            ? "Oxygen AI 目前专注少数方向：Prima、用户共创，以及 OxygenDCM 的架构研究。哪些能用、哪些还在规划，页面上都标了。"
-            : "Oxygen AI focuses on a few directions: Prima, user co-creation, and OxygenDCM architecture research. Pages mark what is available and what remains planned."}
-        </p>
-        <div className="hero-actions">
-          <a className="button primary" href={siteConfig.betaUrl} target="_blank" rel="noopener noreferrer">
-            {locale === "zh" ? "参与 Prima Beta 调研" : "Join Prima Beta research"}
+    <section className="start-prima" id="about" aria-labelledby="start-prima-title">
+      <div className="container reveal">
+        <div className="start-prima-panel">
+          <h2 id="start-prima-title">{locale === "zh" ? "开始使用 Prima" : "Start using Prima"}</h2>
+          <a
+            className="button primary"
+            href={`${siteConfig.productUrl}download/`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {locale === "zh" ? "下载" : "Download"}
           </a>
-          <a className="button ghost" href={`mailto:${siteConfig.contactEmail}`}>{locale === "zh" ? "联系我们" : "Contact us"}</a>
         </div>
       </div>
     </section>

@@ -3,19 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Oxygen AI · 氧合万物</title>
+    <title>OxygenAI · 氧合万物</title>
     <meta
       name="description"
-      content="氧合万物。Oxygen AI 以 Prima 校准产品证据，以认知架构重塑长任务的推理、记忆与执行。"
+      content="氧合万物。OxygenAI 以 Prima 校准产品证据，以认知架构重塑长任务的推理、记忆与执行。"
     />
-    <meta name="theme-color" content="#f7f7f5" />
-    <meta property="og:title" content="Oxygen AI · 氧合万物" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="OxygenAI · 氧合万物" />
     <meta property="og:description" content="把长任务拆回可验证的基元，让产品与模型共用一条证据链。" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://oxygenai.top/" />
-    <meta property="og:site_name" content="Oxygen AI" />
+    <meta property="og:site_name" content="OxygenAI" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Oxygen AI · 氧合万物" />
+    <meta name="twitter:title" content="OxygenAI · 氧合万物" />
     <meta name="twitter:description" content="把长任务拆回可验证的基元，让产品与模型共用一条证据链。" />
     <meta name="twitter:image" content="https://oxygenai.top/og.jpg" />
     <meta property="og:image" content="https://oxygenai.top/og.jpg" />
@@ -23,8 +23,51 @@
     <meta property="og:image:height" content="630" />
     <link rel="canonical" href="https://oxygenai.top/" />
     <link rel="icon" href="./favicon-v3.png" type="image/png" />
-    <script type="module" crossorigin src="./assets/main-B0X_BACo.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/main-CfBZPYsn.css">
+    <script>
+      (() => {
+        const localDev = ["127.0.0.1", "localhost"].includes(location.hostname);
+        if (!localDev || !("serviceWorker" in navigator)) return;
+
+        const resetKey = "oxygen-dev-sw-reset";
+        const cleanup = async () => {
+          const [registrations, cacheKeys] = await Promise.all([
+            navigator.serviceWorker.getRegistrations(),
+            "caches" in window ? caches.keys() : Promise.resolve([]),
+          ]);
+          let changed = false;
+
+          for (const registration of registrations) {
+            const scriptUrls = [
+              registration.active?.scriptURL,
+              registration.waiting?.scriptURL,
+              registration.installing?.scriptURL,
+            ];
+            if (!scriptUrls.includes(`${location.origin}/sw.js`)) continue;
+            changed = (await registration.unregister()) || changed;
+          }
+
+          for (const key of cacheKeys) {
+            if (!key.startsWith("oxygen-site-")) continue;
+            changed = (await caches.delete(key)) || changed;
+          }
+
+          return changed;
+        };
+
+        cleanup().then(async (firstPassChanged) => {
+          await new Promise((resolve) => setTimeout(resolve, 400));
+          const secondPassChanged = await cleanup();
+          const changed = firstPassChanged || secondPassChanged;
+
+          if (changed && !sessionStorage.getItem(resetKey)) {
+            sessionStorage.setItem(resetKey, "1");
+            location.reload();
+          }
+        });
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/main-CRvFB6Ns.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-BX6TscLs.css">
   </head>
   <body>
     <div id="root"></div>

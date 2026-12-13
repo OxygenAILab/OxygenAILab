@@ -1,133 +1,127 @@
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { careerRoles } from "../data/careers";
 import { useI18n } from "../i18n";
 import type { Localized } from "../data/content";
-import { ContinuityVisual } from "./SplitArtwork";
+import NoiseCover from "./NoiseCover";
 
-type Item = { title: Localized; copy: Localized };
+type Feature = { title: Localized; type: Localized; date: string; copy: Localized; href: string };
 
-const directions: Item[] = [
+const clioStories: Feature[] = [
   {
-    title: { zh: "复杂度感知", en: "Complexity sensing" },
-    copy: {
-      zh: "在进入任务前判断这是一次轻量查询，还是需要多轮验证、上下文回看与计划修正的长任务。感知结果是后续所有资源分配的依据。",
-      en: "Before entering a task, determine whether it is a light query or a long task requiring verification, context review, and plan correction. That result drives resource allocation.",
-    },
+    title: { zh: "隆重介绍 Mnemosyne 技术", en: "Introducing Mnemosyne" },
+    type: { zh: "出版", en: "Publication" },
+    date: "2026年12月13日",
+    copy: { zh: "从 500 题实验重新理解记忆的检索单位、作答协议与存储边界。", en: "Revisiting retrieval units, answer protocols, and storage boundaries through 500-question experiments." },
+    href: "/index/introducing-mnemosyne/",
   },
   {
-    title: { zh: "分层记忆", en: "Layered memory" },
-    copy: {
-      zh: "把偏好、项目状态、关键决策和失败教训分层组织。记忆的价值不在存储量，而在「该记住什么」与「该在什么时候想起什么」的判断。",
-      en: "Organize preferences, project state, decisions, and lessons in layers. Memory's value is not storage volume but knowing what to remember and when to recall it.",
-    },
-  },
-  {
-    title: { zh: "执行一致性", en: "Execution consistency" },
-    copy: {
-      zh: "在长任务里保持目标、约束和已确认事实的一致，减少因上下文窗口扩大而出现的连带返工。这是我们从用户调研里听到的最高频痛点。",
-      en: "Keep goals, constraints, and confirmed facts aligned in long tasks to reduce collateral rework. It is the most frequent pain point in our user research.",
-    },
+    title: { zh: "Thanatos 开始投入实验", en: "Thanatos enters experimentation" },
+    type: { zh: "结论", en: "Conclusion" },
+    date: "2026年12月03日",
+    copy: { zh: "从架构讨论进入实验阶段，验证长任务可靠性、边界和失败恢复。", en: "Moving from architecture into experiments on long-task reliability, boundaries, and recovery." },
+    href: "/index/thanatos-prometheus/",
   },
 ];
 
-const principles: Item[] = [
-  {
-    title: { zh: "证据先于假设", en: "Evidence before hypotheses" },
-    copy: {
-      zh: "架构假设必须由用户证据触发。证据不足时，这一轮就停在这里。",
-      en: "Architecture hypotheses must be triggered by user evidence. Without sufficient evidence, the cycle stops there.",
-    },
-  },
-  {
-    title: { zh: "可复现优先", en: "Reproducibility first" },
-    copy: {
-      zh: "结论要能落成可复现的设计文档和评测协议，不能停在一次演示上。",
-      en: "Conclusions must become reproducible design documents and evaluation protocols, not one-off demos.",
-    },
-  },
-  {
-    title: { zh: "阶段写清楚", en: "Label stages clearly" },
-    copy: {
-      zh: "研究中就是研究中，规划中就是规划中，页面上不混着说。",
-      en: "In research stays in research and planned stays planned; the pages do not mix them.",
-    },
-  },
-];
+function IndexAction({ locale, full = false }: { locale: "zh" | "en"; full?: boolean }) {
+  return (
+    <a className={`research-overview-cta${full ? " full" : ""}`} href="/research/index/">
+      <span>{locale === "zh" ? "前往研究索引" : "Open research index"}</span>
+      <strong>{locale === "zh" ? "查看更多" : "View more"}</strong>
+      <ArrowUpRight aria-hidden="true" />
+    </a>
+  );
+}
 
 export default function Research() {
   const { locale } = useI18n();
+  const featuredRoles = careerRoles.filter((role) => ["lab-model-lead", "lab-training-inference"].includes(role.id));
 
   return (
-    <main id="main" className="about-page">
-      <section className="container about-hero" aria-labelledby="research-hero-title">
-        <p className="eyebrow">{locale === "zh" ? "研究" : "Research"}</p>
-        <h1 id="research-hero-title">{locale === "zh" ? "我们研究长任务里的连续性。" : "We research continuity in long tasks."}</h1>
-        <p className="lead" style={{ maxWidth: "56ch" }}>
+    <main id="main" className="research-overview-page">
+      <section className="container research-overview-hero">
+        <p className="research-kicker">{locale === "zh" ? "研究" : "Research"}</p>
+        <h1>{locale === "zh" ? "以开放创造人类更明媚的未来，氧合万物。" : "An open future, built from primitives."}</h1>
+        <p>
           {locale === "zh"
-            ? "Oxygen AI 的研究只有一条主线：让系统在长任务里保持连续、可靠，不知道的时候会说不知道。"
-            : "Oxygen AI research has one main line: keep systems continuous and reliable in long tasks, and say when they do not know."}
+            ? "我们相信，我们的研究将会极大地提高生产力。更高效、更具创造性。构建开放和强大的 AGI 是我们的使命。"
+            : "We believe our research will greatly expand productivity, efficiency, and creativity. Building open and capable AGI is our mission."}
         </p>
+        <a className="button ghost research-policy-link" href="/privacy/">
+          {locale === "zh" ? "了解政策" : "Read policies"} <ArrowRight aria-hidden="true" />
+        </a>
       </section>
 
-      <section className="container about-section" aria-labelledby="directions-title">
-        <div className="section-head">
-          <p className="eyebrow">{locale === "zh" ? "研究方向" : "Research directions"}</p>
-          <h2 id="directions-title">{locale === "zh" ? "这三件事得一起做。" : "These three have to advance together."}</h2>
-        </div>
-        <div className="card-grid">
-          {directions.map((item) => (
-            <article className="card" key={item.title.en}>
-              <h3>{item.title[locale]}</h3>
-              <p>{item.copy[locale]}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="container about-section" aria-labelledby="split-title">
-        <div className="split">
-          <div className="split-copy">
-            <p className="eyebrow">{locale === "zh" ? "方法" : "Method"}</p>
-            <h2 id="split-title">{locale === "zh" ? "从用户掉线的地方开始。" : "Start where users drop off."}</h2>
-            <p>
-              {locale === "zh"
-                ? "每一轮架构迭代之前，先回答两个问题：真实用户在哪里失去上下文，哪些验证过的策略值得进模型层。答不上来就先不动架构。"
-                : "Before each architecture iteration, answer two questions: where do real users lose context, and which validated strategies belong at the model layer? If either is unanswered, architecture does not move."}
-            </p>
-          </div>
-          <figure className="split-visual">
-            <ContinuityVisual />
-          </figure>
-        </div>
-      </section>
-
-      <section className="container about-section" aria-labelledby="principles-title">
-        <div className="section-head">
-          <p className="eyebrow">{locale === "zh" ? "研究原则" : "Research principles"}</p>
-          <h2 id="principles-title">{locale === "zh" ? "我们给自己定的规矩。" : "Our own rules."}</h2>
-        </div>
-        <div className="three-grid">
-          {principles.map((item) => (
-            <article className="feature-tile" key={item.title.en}>
-              <h3>{item.title[locale]}</h3>
-              <p>{item.copy[locale]}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="container about-section" aria-labelledby="research-progress-title">
-        <div className="section-head">
-          <p className="eyebrow">{locale === "zh" ? "当前进展" : "Current progress"}</p>
-          <h2 id="research-progress-title">{locale === "zh" ? "模型状态和研究记录单独归档。" : "Model states and research records are archived separately."}</h2>
-          <p className="section-copy">
-            {locale === "zh"
-              ? "研究方向说明为什么做；进展页说明每条模型线现在走到哪里，以及哪些记录可以公开。"
-              : "Directions explain why; the progress page states where each model line stands and which records can be public."}
-          </p>
+      <section className="container research-overview-section">
+        <header>
+          <h2>Clio</h2>
           <p>
-            <a className="text-link" href="../progress/">
-              {locale === "zh" ? "查看模型进展与研究" : "See model progress and research"}&nbsp;&rarr;
-            </a>
+            {locale === "zh"
+              ? "OxygenAI 的 Clio 系列模型是快速、多用途、高性价比的大语言模型与未来人工智能方向载体系统，旨在理解背景信息、生成内容，并对文本、图片等进行推理。"
+              : "OxygenAI's Clio family is a fast, versatile, and cost-efficient system of language models and future AI primitives for understanding context, generating content, and reasoning across text and images."}
           </p>
+        </header>
+        <div className="research-overview-grid">
+          {clioStories.map((story) => (
+            <a className="research-feature-card" href={story.href} key={story.title.en}>
+              <NoiseCover
+                className="research-media-placeholder"
+                title={story.title.en}
+                label={story.title.en.includes("Mnemosyne") ? "Mnemosyne" : "Thanatos"}
+                category="research"
+              />
+              <h3>{story.title[locale]}</h3>
+              <p className="research-feature-meta">{story.type[locale]} <time>{story.date}</time></p>
+              <p>{story.copy[locale]}</p>
+            </a>
+          ))}
+          <IndexAction locale={locale} full={clioStories.length === 0} />
+        </div>
+      </section>
+
+      <section className="container research-overview-section">
+        <header>
+          <h2>{locale === "zh" ? "视觉" : "Vision"}</h2>
+          <p>
+            {locale === "zh"
+              ? "我们在视觉与多模态上的研究，不止于热门扩散模型方向。更包含实时动态场景生成决策模型等独家研究方向。"
+              : "Our visual and multimodal research goes beyond popular diffusion models to include real-time dynamic scene-generation and decision models."}
+          </p>
+        </header>
+        <div className="research-overview-grid research-overview-grid--empty">
+          <IndexAction locale={locale} full />
+        </div>
+      </section>
+
+      <section className="container research-overview-section research-jobs">
+        <header>
+          <h2>{locale === "zh" ? "特色职位" : "Featured roles"}</h2>
+          <p>
+            {locale === "zh"
+              ? "我们求贤若渴，欢迎优秀人才加入我们的团队。请查看我们的特色职位或所有空缺职位。"
+              : "We are looking for exceptional people. Explore featured roles or all open positions."}
+          </p>
+          <a className="button ghost" href="/careers/search/">
+            {locale === "zh" ? "查看全部工作机会" : "View all open roles"} <ArrowUpRight aria-hidden="true" />
+          </a>
+        </header>
+        <div className="research-job-list">
+          {featuredRoles.map((role) => (
+            <a key={role.id} href={`/careers/${role.id}/`}>
+              <div>
+                <h3>{role.title[locale]}</h3>
+                <p>{role.team[locale]} · {role.location[locale]}</p>
+              </div>
+              <span>{locale === "zh" ? "查看职位" : "View role"} <ArrowUpRight aria-hidden="true" /></span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section className="container research-all-cta">
+        <div>
+          <h2>{locale === "zh" ? "探索所有研究" : "Explore all research"}</h2>
+          <a className="button primary" href="/research/index/">{locale === "zh" ? "查看研究索引" : "Open research index"}</a>
         </div>
       </section>
     </main>

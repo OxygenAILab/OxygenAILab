@@ -225,7 +225,7 @@ export default function Developers() {
             </div>
           </div>
           <div className="jobs-entry-actions">
-            <a className="button primary" href="../careers/">
+            <a className="button primary" href="/careers/search/">
               {locale === "zh" ? "查看职位列表" : "View open roles"}
             </a>
             <a className="text-link" href={`mailto:${siteConfig.hrEmail}`}>{siteConfig.hrEmail}</a>

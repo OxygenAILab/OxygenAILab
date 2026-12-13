@@ -1,16 +1,16 @@
-# Oxygen AI 官网
+# OxygenAI 官网
 
-Oxygen AI（`oxygenai.top`）的官网源码。React 19 + Vite 7 + TypeScript，纯静态构建，无 UI 框架、无 Tailwind，样式集中在 `src/site.css`。
+OxygenAI（`oxygenai.top`）的官网源码。React 19 + Vite 7 + TypeScript，纯静态构建，无 UI 框架、无 Tailwind，样式集中在 `src/site.css`。
 
 站点共 9 个页面：
 
 | 路径 | 标题 | 说明 |
 | --- | --- | --- |
-| `/` | Oxygen AI · Prima 与 OxygenDCM N1 | 首页：主视觉、产品、模型、方法 |
+| `/` | OxygenAI · Prima 与 OxygenDCM N1 | 首页：主视觉、产品、模型、方法 |
 | `/model/` | 模型矩阵 | 五条模型线（OxygenTBM / OxygenDCM / OxygenCDM）的方向级介绍 |
 | `/research/` | 研究 | 研究方向与研究方法 |
 | `/progress/` | 模型进展与研究 | 三条模型路线的当前状态、研究方向和可公开研究记录 |
-| `/about/` | 关于 Oxygen AI | 团队定位与在做的事 |
+| `/about/` | 关于 OxygenAI | 团队定位与在做的事 |
 | `/developers/` | 开发者 | 接入入口与文档占位 |
 | `/news/` | 新闻与动态 | 已发布的动态列表 |
 | `/careers/` | 加入我们 | 两个投递入口 + 工作方式 |
@@ -30,7 +30,7 @@ Oxygen AI（`oxygenai.top`）的官网源码。React 19 + Vite 7 + TypeScript，
 
 三条最容易踩的：
 
-- 母品牌固定 `Oxygen AI`（中间一个空格），产品固定 `Prima`，不写 `PrimaAgent` / `PrimalDE` / `Prima Agent`。
+- 母品牌固定 `OxygenAI`，产品固定 `Prima`，不写 `PrimaAgent` / `PrimalDE` / `Prima Agent`。
 - 模型 `OxygenDCM N1` 是**规划中**能力，不得写成已可用或已发布。
 - Oxygen Slogan「氧合万物。」在可见正文里最多出现两次（Hero、页脚各一次）。Prima Slogan「星火灵现，构于基元。」只在 Prima 品牌位使用。
 

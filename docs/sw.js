@@ -1,14 +1,31 @@
-const CACHE_NAME = "oxygen-site-v3";
+const CACHE_NAME = "oxygen-site-v10";
 // 页面直接读这条缓存记录，判断「上一次导航到底走没走通网络」
 const OFFLINE_FLAG = "/__offline-state";
 const PRECACHE = [
   "/",
   "/about/",
   "/careers/",
+  "/careers/search/",
+  "/careers/agent-product-lead/",
+  "/careers/backend-core/",
+  "/careers/platform-api/",
+  "/careers/frontend/",
+  "/careers/art-modeling/",
+  "/careers/sales/",
+  "/careers/customer-success/",
+  "/careers/technical-ops/",
+  "/careers/lab-model-lead/",
+  "/careers/lab-training-inference/",
+  "/careers/lab-evaluation-alignment/",
   "/contact/",
   "/developers/",
   "/model/",
   "/news/",
+  "/news/company-announcements/",
+  "/news/product-releases/",
+  "/products/release-notes/",
+  "/products/release-notes/rss.xml",
+  "/index/introducing-mnemosyne/",
   "/pricing/",
   "/privacy/",
   "/progress/",

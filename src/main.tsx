@@ -12,9 +12,18 @@ import { I18nProvider } from "./i18n";
 import About from "./components/About";
 import ModelPage from "./components/ModelPage";
 import Careers from "./components/Careers";
+import CareerSearch from "./components/CareerSearch";
+import CareerDetail from "./components/CareerDetail";
 import Research from "./components/Research";
+import ResearchIndex from "./components/ResearchIndex";
+import Tanatos from "./components/Tanatos";
+import ThanatosArticle from "./components/ThanatosArticle";
+import MnemosyneArticle from "./components/MnemosyneArticle";
 import Progress from "./components/Progress";
 import News from "./components/News";
+import ProductReleases from "./components/ProductReleases";
+import ReleaseNotes from "./components/ReleaseNotes";
+import CompanyAnnouncements from "./components/CompanyAnnouncements";
 import Developers from "./components/Developers";
 import Contact from "./components/Contact";
 import Privacy from "./components/Privacy";
@@ -22,7 +31,7 @@ import Terms from "./components/Terms";
 import OfflineBanner from "./components/OfflineBanner";
 import "./site.css";
 
-if ("serviceWorker" in navigator) {
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
   navigator.serviceWorker.register("/sw.js").catch(() => {});
 }
 
@@ -38,9 +47,18 @@ const pageMap: Partial<Record<PageKey, React.ReactNode>> = {
   about: <About />,
   model: <ModelPage />,
   careers: <Careers />,
+  "career-search": <CareerSearch />,
+  "career-detail": <CareerDetail />,
   research: <Research />,
+  "research-index": <ResearchIndex />,
+  tanatos: <Tanatos />,
+  "thanatos-article": <ThanatosArticle />,
+  "mnemosyne-article": <MnemosyneArticle />,
   progress: <Progress />,
   news: <News />,
+  "product-releases": <ProductReleases />,
+  "release-notes": <ReleaseNotes />,
+  "company-announcements": <CompanyAnnouncements />,
   developers: <Developers />,
   contact: <Contact />,
   privacy: <Privacy />,

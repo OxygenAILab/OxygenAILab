@@ -23,10 +23,10 @@ const dictionary = {
   // 首页左侧段落轨道。标签宽度直接决定轨道占多宽（左侧留白只有 ~120px），
 // 英文标签不超过 8 个字符，否则会贴到正文上
   "rail.overview": { zh: "概览", en: "Overview" },
-  "rail.products": { zh: "产品矩阵", en: "Products" },
-  "rail.model": { zh: "模型规划", en: "Model" },
-  "rail.approach": { zh: "方法", en: "Approach" },
-  "rail.about": { zh: "关于共创", en: "About" },
+  "rail.products": { zh: "焦点", en: "Featured" },
+  "rail.model": { zh: "动态", en: "Updates" },
+  "rail.approach": { zh: "研究", en: "Research" },
+  "rail.about": { zh: "开始", en: "Start" },
   // 页脚分组名
   "footer.groupProduct": { zh: "产品与研究", en: "Product & research" },
   "footer.groupCompany": { zh: "公司", en: "Company" },

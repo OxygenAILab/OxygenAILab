@@ -1,9 +1,56 @@
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import { resolve } from "node:path";
 
+const careerPageIds = [
+  "agent-product-lead",
+  "backend-core",
+  "platform-api",
+  "frontend",
+  "art-modeling",
+  "sales",
+  "customer-success",
+  "technical-ops",
+  "lab-model-lead",
+  "lab-training-inference",
+  "lab-evaluation-alignment",
+];
+
+function prettyRouteRedirects(): Plugin {
+  const redirect = (req: { url?: string }, res: { statusCode: number; setHeader: (name: string, value: string) => void; end: () => void }, next: () => void) => {
+    if (!req.url) return next();
+    const url = new URL(req.url, "http://localhost");
+    const redirects = new Map([
+      ["/research/index", "/research/index/"],
+      ["/index/introducing-clio-tanatos", "/index/introducing-clio-tanatos/"],
+      ["/index/thanatos-prometheus", "/index/thanatos-prometheus/"],
+      ["/index/introducing-mnemosyne", "/index/introducing-mnemosyne/"],
+      ["/news/product-releases", "/news/product-releases/"],
+      ["/products/release-notes", "/products/release-notes/"],
+      ["/news/company-announcements", "/news/company-announcements/"],
+      ["/careers/search", "/careers/search/"],
+      ...careerPageIds.map((id) => [`/careers/${id}`, `/careers/${id}/`] as const),
+    ]);
+    const target = redirects.get(url.pathname);
+    if (!target) return next();
+    res.statusCode = 308;
+    res.setHeader("Location", `${target}${url.search}`);
+    res.end();
+  };
+
+  return {
+    name: "pretty-route-trailing-slash",
+    configureServer(server) {
+      server.middlewares.use(redirect);
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(redirect);
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), prettyRouteRedirects()],
   base: "./",
   build: {
     rollupOptions: {
@@ -12,7 +59,23 @@ export default defineConfig({
         about: resolve(__dirname, "about/index.html"),
         model: resolve(__dirname, "model/index.html"),
         careers: resolve(__dirname, "careers/index.html"),
+        careerSearch: resolve(__dirname, "careers/search/index.html"),
+        ...Object.fromEntries(
+          careerPageIds.map((id) => [
+            `career-${id}`,
+            resolve(__dirname, `careers/${id}/index.html`),
+          ]),
+        ),
         news: resolve(__dirname, "news/index.html"),
+        productReleases: resolve(__dirname, "news/product-releases/index.html"),
+        companyAnnouncements: resolve(__dirname, "news/company-announcements/index.html"),
+        releaseNotes: resolve(__dirname, "products/release-notes/index.html"),
+        research: resolve(__dirname, "research/index.html"),
+        researchIndex: resolve(__dirname, "research/index/index.html"),
+        tanatos: resolve(__dirname, "index/introducing-clio-tanatos/index.html"),
+        thanatosArticle: resolve(__dirname, "index/thanatos-prometheus/index.html"),
+        mnemosyneArticle: resolve(__dirname, "index/introducing-mnemosyne/index.html"),
+        progress: resolve(__dirname, "progress/index.html"),
         developers: resolve(__dirname, "developers/index.html"),
         contact: resolve(__dirname, "contact/index.html"),
         privacy: resolve(__dirname, "privacy/index.html"),

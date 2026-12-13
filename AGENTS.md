@@ -1,4 +1,4 @@
-# AGENTS.md — Oxygen AI 官网协作规范
+# AGENTS.md — OxygenAI 官网协作规范
 
 本文件是仓库内文案与代码改动的上位约定。改任何页面前先读这里。
 
@@ -6,13 +6,13 @@
 
 | 层级 | 名称 | 用途 |
 | --- | --- | --- |
-| 母品牌 | `Oxygen AI` | 站点名、页脚主体、导航左上角标识 |
+| 母品牌 | `OxygenAI` | 站点名、页脚主体、导航左上角标识 |
 | 产品 | `Prima` | 面向真实长任务的 Agent，当前处于产品探索与 Beta 共创阶段 |
 | 模型 | `OxygenDCM N1` | 规划中的 35B MoE 模型，**尚未发布** |
 
 写法要求：
 
-- 母品牌固定写作 `Oxygen AI`（英文、中间一个空格），不要写成 `OxygenAI`、`Oxygen AI 团队`。
+- 母品牌固定写作 `OxygenAI`，不要写成 `Oxygen AI` 或 `OxygenAI 团队`。
 - 产品固定写作 `Prima`，不写 `PrimaAgent`、`PrimalDE`、`Prima Agent`。
 - 模型固定写作 `OxygenDCM N1`，首次出现后可简称 `OxygenDCM`。
 - 不要指定或暗示其它并列主品牌；历史写法 `PrimaAgent / PrimalDE` 已废弃。

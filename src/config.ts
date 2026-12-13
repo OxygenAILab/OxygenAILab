@@ -1,8 +1,9 @@
 export const siteConfig = {
-  brand: "Oxygen AI",
+  brand: "OxygenAI",
   slogan: "氧合万物。",
   productSlogan: "星火灵现，构于基元。",
   productUrl: "https://prima.oxygenai.top/",
+  hubUrl: "https://hub.primaai.top/",
   betaUrl: "https://prima.oxygenai.top/beta/",
   labUrl: "https://lab.oxygenai.top/",
   accountUrl: "https://account.oxygenai.top/",

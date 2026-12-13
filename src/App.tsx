@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useI18n } from "./i18n";
 import { Footer, Header } from "./components/Chrome";
 import PageMotion from "./components/Motion";
+import PageTransitions from "./components/PageTransitions";
 import RegionBanner from "./components/RegionBanner";
 import SectionRail from "./components/SectionRail";
 import { About, Approach, Hero, Model, Products } from "./components/Sections";
@@ -29,6 +30,7 @@ export default function App() {
     <>
       <a className="skip-link" href="#main">{locale === "zh" ? "跳到主要内容" : "Skip to content"}</a>
       <RegionBanner />
+      <PageTransitions />
       <PageMotion />
       <Header />
       <main id="main">
