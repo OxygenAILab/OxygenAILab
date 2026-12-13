@@ -5,7 +5,16 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
 } from "react";
-import { ChevronDown, CodeXml, FlaskConical, Mail, PanelRight, Search } from "lucide-react";
+import {
+  ArrowLeft,
+  ChevronDown,
+  ChevronRight,
+  CodeXml,
+  FlaskConical,
+  Mail,
+  PanelRight,
+  Search,
+} from "lucide-react";
 import { siteConfig } from "../config";
 import { useI18n } from "../i18n";
 import type { Localized } from "../data/content";
@@ -257,12 +266,14 @@ export function Header({ active = "home" }: { active?: PageKey }) {
   const [searchQuery, setSearchQuery] = useState("");
   const toggleRef = useRef<HTMLButtonElement | null>(null);
   const drawerRef = useRef<HTMLDivElement | null>(null);
+  const mobileBackRef = useRef<HTMLButtonElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const searchButtonRef = useRef<HTMLButtonElement | null>(null);
   const searchPanelRef = useRef<HTMLDivElement | null>(null);
   const menuDwellTimerRef = useRef<number | null>(null);
   const menuCloseTimerRef = useRef<number | null>(null);
   const pointerSampleRef = useRef<{ x: number; y: number; time: number } | null>(null);
+  const [mobileSubmenu, setMobileSubmenu] = useState<string | null>(null);
   const { locale } = useI18n();
 
   useEffect(() => {
@@ -270,8 +281,12 @@ export function Header({ active = "home" }: { active?: PageKey }) {
     drawerRef.current?.focus();
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setOpen(false);
-        toggleRef.current?.focus();
+        if (mobileSubmenu) {
+          setMobileSubmenu(null);
+        } else {
+          setOpen(false);
+          toggleRef.current?.focus();
+        }
       }
     };
     document.addEventListener("keydown", onKey);
@@ -280,7 +295,7 @@ export function Header({ active = "home" }: { active?: PageKey }) {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
-  }, [open]);
+  }, [mobileSubmenu, open]);
 
   useEffect(() => {
     if (!openGroup) return;
@@ -323,6 +338,7 @@ export function Header({ active = "home" }: { active?: PageKey }) {
   const closeAll = () => {
     setOpen(false);
     setOpenGroup(null);
+    setMobileSubmenu(null);
     setSearchQuery("");
   };
 
@@ -626,6 +642,7 @@ export function Header({ active = "home" }: { active?: PageKey }) {
             aria-controls="site-drawer"
             onClick={() => {
               setOpenGroup(null);
+              setMobileSubmenu(null);
               setSearchQuery("");
               setOpen((value) => !value);
             }}
@@ -655,37 +672,74 @@ export function Header({ active = "home" }: { active?: PageKey }) {
       >
         <div className="container nav-drawer-inner">
           <nav aria-label={locale === "zh" ? "移动导航" : "Mobile navigation"}>
-            {NAV.map((entry) => (
-              <section className="nav-drawer-group" key={entry.id}>
-                <p className="nav-drawer-heading">{entry.label[locale]}</p>
-                {entry.sections.map((section) => (
-                  <div className="nav-drawer-section" key={section.label.en}>
-                    <p className="nav-drawer-subheading">{section.label[locale]}</p>
-                    {section.links.map((item) => item.disabled ? (
-                      <span
-                        key={`${entry.id}-${section.label.en}-${item.label.en}`}
-                        className="nav-link is-disabled"
-                        aria-disabled="true"
-                      >
-                        {item.label[locale]}
-                      </span>
-                    ) : (
-                      <a
-                        key={`${entry.id}-${section.label.en}-${item.label.en}`}
-                        className="nav-link"
-                        href={itemHref(item, active)}
-                        target={item.external ? "_blank" : undefined}
-                        rel={item.external ? "noopener noreferrer" : undefined}
-                        aria-current={itemIsCurrent(item, active) ? "page" : undefined}
-                        onClick={closeAll}
-                      >
-                        {item.label[locale]}
-                      </a>
+            {mobileSubmenu ? (
+              <div className="nav-drawer-submenu">
+                <button
+                  ref={mobileBackRef}
+                  type="button"
+                  className="nav-drawer-back"
+                  onClick={() => {
+                    setMobileSubmenu(null);
+                    window.requestAnimationFrame(() => {
+                      drawerRef.current?.querySelector<HTMLButtonElement>(".nav-drawer-category")?.focus();
+                    });
+                  }}
+                >
+                  <ArrowLeft aria-hidden="true" />
+                  {locale === "zh" ? "返回" : "Back"}
+                </button>
+                {NAV.filter((entry) => entry.id === mobileSubmenu).map((entry) => (
+                  <section className="nav-drawer-group" id={`nav-drawer-${entry.id}`} key={entry.id}>
+                    <h2 className="nav-drawer-group-title">{entry.label[locale]}</h2>
+                    {entry.sections.map((section) => (
+                      <div className="nav-drawer-section" key={section.label.en}>
+                        <p className="nav-drawer-subheading">{section.label[locale]}</p>
+                        {section.links.map((item) => item.disabled ? (
+                          <span
+                            key={`${entry.id}-${section.label.en}-${item.label.en}`}
+                            className="nav-link is-disabled"
+                            aria-disabled="true"
+                          >
+                            {item.label[locale]}
+                          </span>
+                        ) : (
+                          <a
+                            key={`${entry.id}-${section.label.en}-${item.label.en}`}
+                            className="nav-link"
+                            href={itemHref(item, active)}
+                            target={item.external ? "_blank" : undefined}
+                            rel={item.external ? "noopener noreferrer" : undefined}
+                            aria-current={itemIsCurrent(item, active) ? "page" : undefined}
+                            onClick={closeAll}
+                          >
+                            {item.label[locale]}
+                          </a>
+                        ))}
+                      </div>
                     ))}
-                  </div>
+                  </section>
                 ))}
-              </section>
-            ))}
+              </div>
+            ) : (
+              <div className="nav-drawer-root">
+                {NAV.map((entry) => (
+                  <button
+                    key={entry.id}
+                    type="button"
+                    className="nav-drawer-category"
+                    aria-haspopup="true"
+                    aria-controls={`nav-drawer-${entry.id}`}
+                    onClick={() => {
+                      setMobileSubmenu(entry.id);
+                      window.requestAnimationFrame(() => mobileBackRef.current?.focus());
+                    }}
+                  >
+                    <span>{entry.label[locale]}</span>
+                    <ChevronRight aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
+            )}
           </nav>
           <div className="nav-drawer-actions">
             <a
