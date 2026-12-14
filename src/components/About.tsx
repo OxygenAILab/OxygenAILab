@@ -1,13 +1,40 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "../config";
 import { useI18n } from "../i18n";
+import type { Localized } from "../data/content";
 import NoiseCover from "./NoiseCover";
 import type { CoverCategory } from "../lib/noiseCover";
 
-const workStories = [
-  { title: "隆重介绍 Ariadne 技术", meta: "研究 · 2026年12月14日", href: "/index/introducing-ariadne/", coverLabel: "Ariadne", coverCategory: "research" as CoverCategory },
-  { title: "Prima Beta 8 版本更新公告", meta: "产品 · 2026年12月14日", href: "/news/prima-beta-8/", coverLabel: "Beta 8", coverCategory: "product" as CoverCategory },
-  { title: "Thanatos 已投入实验", meta: "研究 · 2026年12月13日", href: "/index/thanatos-prometheus/", coverLabel: "Thanatos", coverCategory: "research" as CoverCategory },
+type WorkStory = {
+  title: Localized;
+  meta: Localized;
+  href: string;
+  coverLabel: string;
+  coverCategory: CoverCategory;
+};
+
+const workStories: WorkStory[] = [
+  {
+    title: { zh: "Nothing Platform 已支持 DeepSeek Flash 1214", en: "Nothing Platform supports DeepSeek Flash 1214" },
+    meta: { zh: "产品 · 2026年12月15日", en: "Product · 15 Dec 2026" },
+    href: "/news/nothing-platform-deepseek-flash-1214/",
+    coverLabel: "DeepSeek",
+    coverCategory: "product",
+  },
+  {
+    title: { zh: "隆重介绍 Ariadne 技术", en: "Introducing Ariadne" },
+    meta: { zh: "研究 · 2026年12月14日", en: "Research · 14 Dec 2026" },
+    href: "/index/introducing-ariadne/",
+    coverLabel: "Ariadne",
+    coverCategory: "research",
+  },
+  {
+    title: { zh: "我们正在建立自己的训练数据集和训练路径", en: "Building our own training datasets and training path" },
+    meta: { zh: "研究 · 2026年12月12日", en: "Research · 12 Dec 2026" },
+    href: "/index/building-odysseus-training-path/",
+    coverLabel: "Odysseus",
+    coverCategory: "research",
+  },
 ];
 
 export default function About() {
@@ -68,15 +95,15 @@ export default function About() {
         </header>
         <div className="about-work-grid">
           {workStories.map((story) => (
-            <a href={story.href} key={story.title}>
+            <a href={story.href} key={story.href}>
               <NoiseCover
                 className="about-work-placeholder"
-                title={story.title}
+                title={story.title.en}
                 label={story.coverLabel}
                 category={story.coverCategory}
               />
-              <h3>{story.title}</h3>
-              <p>{story.meta}</p>
+              <h3>{story.title[locale]}</h3>
+              <p>{story.meta[locale]}</p>
             </a>
           ))}
         </div>

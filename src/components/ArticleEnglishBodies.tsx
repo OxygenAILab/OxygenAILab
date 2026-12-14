@@ -41,20 +41,28 @@ function MnemosyneFigureBlock({
 export function AriadneEnglishBody() {
   return (
     <>
+      <div className="article-summary">
+        <p>
+          <strong>Key finding:</strong> giving a model more time does not automatically produce better reasoning. Ariadne-2026, with the mechanism we call SEAM, divides a long reasoning run into commit-ready segments that can be scored independently. After each segment, the system runs a tool, reads the feedback, and decides whether to continue, roll back, or change direction.
+        </p>
+        <p>
+          The result has a clear boundary. SEAM helps optimization tasks that require trial and support rapid verification. It shows no stable advantage on knowledge-heavy tasks that require uninterrupted computation. <strong>SEAM is not a stronger model; it is a stricter execution protocol.</strong>
+        </p>
+      </div>
       <p>
-        The ceiling of a reasoning system rarely depends on how long it can think. We tested that assumption across two task families. Giving a model more time barely improved it. What changed outcomes was deciding where to interrupt it, and whether the model could immediately recognize that something had gone wrong.
+        Across two task families, the same pattern held: persistent reasoning changes outcomes only when new external information can alter the next round and evidence remains available for rollback.
       </p>
 
       <section id="origin">
-        <h2><span>01</span>The first assumption</h2>
+        <h2><span>01</span>Problem: more time is not more useful rounds</h2>
         <p>
-          The prototype was called persistent-harness. Its starting point was simple: the official persistent reasoning mode was limited to a small allowlist of models, so we would reproduce it at the application layer and make it available to any model.
+          The prototype was called persistent-harness. Our goal was to move a capability limited to a small model allowlist into the application layer so that any compatible model could run multi-round work.
         </p>
         <p>
-          The first version assumed persistent reasoning was just “a larger reasoning budget plus a few native tools.” We therefore spent our effort on budgets: a global clock, cost circuit breakers, and timeout-based continuation.
+          The first version treated it as “a larger reasoning budget plus a few native tools.” The engineering work therefore focused on a global clock, cost circuit breakers, and timeout-based continuation.
         </p>
         <p>
-          The assumption was wrong. A larger budget still produces only <strong>one turn</strong>. Persistent reasoning turns one turn into <strong>many turns</strong>, each able to inspect the outside world and change direction.
+          The assumption failed. A larger budget still produced only <strong>one turn</strong>. Persistent reasoning had to turn one turn into <strong>many turns</strong>, each able to read an external result and change its next strategy.
         </p>
         <p>The mechanism is multiplicative:</p>
         <blockquote>outcome ≈ single-turn capability × number of rounds × feedback quality</blockquote>
@@ -62,21 +70,20 @@ export function AriadneEnglishBody() {
           The three factors multiply rather than add. If any one is zero, the result is zero. The application layer can only move the latter two.
         </p>
         <p>
-          The first version had another quiet defect: <code>finish_reason</code> was hard-coded to <code>stop</code>. A model that had hit its output limit was reported as a normal completion. The truncation signal disappeared, so every claim that “the model finished thinking” rested on a false report.
+          The first version also had a state bug: <code>finish_reason</code> was hard-coded to <code>stop</code>. A model that hit its output limit was still recorded as a normal completion. With the truncation signal gone, every claim that “the model finished thinking” rested on a false state.
         </p>
       </section>
 
       <section id="seam">
-        <h2><span>02</span>The seam</h2>
-        <p>Once we fixed that, we gave the mechanism a name.</p>
+        <h2><span>02</span>Method: segment boundaries as token boundaries</h2>
         <p>
-          <strong>SEAM</strong> means Segmented Execution with Adaptive Monitoring: a seam where each segment ends in something that can be submitted and inspected.
+          After fixing the state handling, we named the mechanism <strong>SEAM</strong>, or Segmented Execution with Adaptive Monitoring. It creates commit-ready, inspectable boundaries inside a reasoning run.
         </p>
         <AriadneFigureBlock id="figure-1" number="Figure 1" kind="seam">
           The top line is one opaque run. The bottom line turns it into five observable segments. <b>A cut point is a submit point: run the tool, score the segment, and carry the score forward.</b>
         </AriadneFigureBlock>
         <p>
-          This is not an equivalent replacement for native persistent mode. A true “tier one” implementation needs the model to call tools inside its reasoning stream and splice results back at token level. OpenAI-compatible APIs do not expose that contract. <code>previous_response_id</code> returned 400 on every upstream we tested, and network isolation through <code>unshare -n</code> failed with EPERM.
+          This is not equivalent to native persistent reasoning. A fully integrated implementation needs the model to call tools inside its reasoning stream and splice results back at token level. OpenAI-compatible APIs do not expose that contract. <code>previous_response_id</code> returned 400 on every upstream we tested, and network isolation through <code>unshare -n</code> failed with EPERM.
         </p>
         <p>
           SEAM is therefore tier 0.5. The model writes a sentinel while thinking, stops immediately, lets an external executor run the tool, and receives the result in a structured brief. <strong>Segment boundaries simulate token boundaries.</strong> SEAM cannot buy depth inside thought; it buys discipline at the level of action.
@@ -84,7 +91,7 @@ export function AriadneEnglishBody() {
       </section>
 
       <section id="product">
-        <h2><span>03</span>Three factors</h2>
+        <h2><span>03</span>Mechanism: three multiplicative factors</h2>
         <AriadneFigureBlock id="figure-2" number="Figure 2" kind="product">
           Rounds form the horizontal axis and feedback quality the vertical axis; their product is the area. <b>With the same model and tools, changing only the cut can change that area by an order of magnitude.</b>
         </AriadneFigureBlock>
@@ -99,7 +106,7 @@ export function AriadneEnglishBody() {
       </section>
 
       <section id="loop">
-        <h2><span>04</span>One segment</h2>
+        <h2><span>04</span>How one segment runs</h2>
         <AriadneFigureBlock id="figure-6" number="Figure 6" kind="loop">
           One segment accepts one action. It is scored immediately, and the score determines the brief that starts the next segment.
         </AriadneFigureBlock>
@@ -116,11 +123,11 @@ export function AriadneEnglishBody() {
       </section>
 
       <section id="hmmt">
-        <h2><span>05</span>The task that should not be cut</h2>
+        <h2><span>05</span>Evidence 1: the cost of cutting HMMT</h2>
         <p>
-          We used HMMT November 2026. The contest took place on 7 November 2026, after the release date of DeepSeek Flash, so <strong>no model in the test had seen it</strong>. There were six problems, the same task, and the same budget. The only variable was execution mode.
+          The first task family was HMMT November 2026. The contest took place on 7 November 2026, after the release date of DeepSeek Flash, so <strong>the models under test could not have seen it</strong>. Six problems used the same task and budget. The only variable was execution mode.
         </p>
-        <p>The first run looked suspiciously good: 45% fewer tokens and 74% faster. We repeated it three times.</p>
+        <p>The first run appeared to support the hypothesis: 45% fewer tokens and 74% faster. We repeated it three times.</p>
         <AriadneFigureBlock id="figure-3" number="Figure 3" kind="hmmt">
           The medians nearly overlap: 54,754 versus 55,463. SEAM’s interquartile range is 3.4× wider. <b>The same configuration can vary by 2.8× in tokens across runs, so a single run is not a valid cost comparison.</b>
         </AriadneFigureBlock>
@@ -131,7 +138,7 @@ export function AriadneEnglishBody() {
       </section>
 
       <section id="sched">
-        <h2><span>06</span>The task that needs trial</h2>
+        <h2><span>06</span>Evidence 2: feedback quality in scheduling</h2>
         <p>
           We built a scheduling task: 12 identical machines, 600 jobs, 8 process families, and sequence-dependent setup times. The critical design is that the <strong>setup matrix forms a ring</strong>. Moving one step along the ring is cheap, between 6 and 18; all other moves cost 80 to 140.
         </p>
@@ -164,8 +171,8 @@ export function AriadneEnglishBody() {
       </section>
 
       <section id="void">
-        <h2><span>07</span>Three invalidated runs</h2>
-        <p>This section matters more than the results. Each of these failures would have produced false numbers.</p>
+        <h2><span>07</span>Evaluation discipline: failures and falsification</h2>
+        <p>This section matters more than the results. Without these fixes, every number that followed would have been invalid.</p>
         <p>
           <strong>Scorer leak.</strong> The scorer lived inside the workspace with its answer key in plain text. The model <code>cat</code>-ed it and wrote all six answers in 2.5 seconds. An earlier claim of “6/6, six seconds, 8,923 tokens” was discarded. Fix: move the scorer into a task-private directory and call it by absolute path.
         </p>
@@ -184,7 +191,7 @@ export function AriadneEnglishBody() {
       </section>
 
       <section id="cross">
-        <h2><span>08</span>Across models: the model-tier hypothesis fails</h2>
+        <h2><span>08</span>Explanation: task shape beats model family</h2>
         <p>
           We once believed in model tiers: DeepSeek was an action model, GLM was a thinking model, and only the former suited SEAM.
         </p>
@@ -203,12 +210,12 @@ export function AriadneEnglishBody() {
       </section>
 
       <section id="boundaries">
-        <h2><span>09</span>Boundaries</h2>
-        <p>Four caveats have to be read with the results.</p>
+        <h2><span>09</span>Scope</h2>
+        <p>The results must be read with four constraints.</p>
         <p><strong>Small sample size.</strong> DeepSeek has 13 runs and GLM has 6. The direction is consistent, but this is not enough to estimate confidence intervals. A statistical claim needs at least 10 runs per arm.</p>
         <p><strong>Only one category of optimization task.</strong> The scheduling problem has a clear lower bound and a continuous score. On pass/fail tasks, feedback quality can collapse and the conclusion may not hold.</p>
         <p><strong>The threshold is artificial.</strong> 5,600 comes from the fact that the agent reached 5,478, so we moved the threshold. It is an empirical bar, not a reproducible upper bound.</p>
-        <p><strong>Cost is ignored.</strong> All runs use price=0. Token counts are comparable; monetary cost is not.</p>
+        <p><strong>Cost is not monetized.</strong> All runs use price=0. Token counts are comparable; monetary cost is not.</p>
         <p>
           One final point: <strong>SEAM does not make a model smarter.</strong> It only helps a model waste fewer steps in a fixed amount of time. Any expectation that it raises the capability ceiling will be falsified by tasks like HMMT.
         </p>
@@ -218,7 +225,7 @@ export function AriadneEnglishBody() {
       </section>
 
       <section id="name">
-        <h2><span>10</span>The name</h2>
+        <h2><span>10</span>Why Ariadne</h2>
         <p>Ariadne gave Theseus more than a ball of thread.</p>
         <p>
           The thread was paid out on entry, an anchor was left at each interval, and a wrong turn could be reversed by following the line back to the previous fork. <strong>The thread is not navigation; it is a rollback mechanism.</strong>

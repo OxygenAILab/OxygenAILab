@@ -21,6 +21,11 @@ import ThanatosArticle from "./components/ThanatosArticle";
 import MnemosyneArticle from "./components/MnemosyneArticle";
 import AriadneArticle from "./components/AriadneArticle";
 import PrimaBeta8Article from "./components/PrimaBeta8Article";
+import OdysseusTrainingPathArticle from "./components/OdysseusTrainingPathArticle";
+import {
+  AstraAnnouncementArticle,
+  DeepSeekFlash1214Article,
+} from "./components/ModelAnnouncementArticle";
 import Progress from "./components/Progress";
 import News from "./components/News";
 import ProductReleases from "./components/ProductReleases";
@@ -58,6 +63,9 @@ const pageMap: Partial<Record<PageKey, React.ReactNode>> = {
   "mnemosyne-article": <MnemosyneArticle />,
   "ariadne-article": <AriadneArticle />,
   "prima-beta-8": <PrimaBeta8Article />,
+  "odysseus-training-path": <OdysseusTrainingPathArticle />,
+  "nothing-platform-astra": <AstraAnnouncementArticle />,
+  "nothing-platform-deepseek-1214": <DeepSeekFlash1214Article />,
   progress: <Progress />,
   news: <News />,
   "product-releases": <ProductReleases />,

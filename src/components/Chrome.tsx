@@ -33,6 +33,9 @@ export type PageKey =
   | "mnemosyne-article"
   | "ariadne-article"
   | "prima-beta-8"
+  | "odysseus-training-path"
+  | "nothing-platform-astra"
+  | "nothing-platform-deepseek-1214"
   | "progress"
   | "news"
   | "product-releases"
@@ -227,6 +230,15 @@ function navHref(page: PageKey | undefined, active: PageKey) {
   }
   if (page === "prima-beta-8") {
     return active === page ? "#top" : "/news/prima-beta-8/";
+  }
+  if (page === "odysseus-training-path") {
+    return active === page ? "#top" : "/index/building-odysseus-training-path/";
+  }
+  if (page === "nothing-platform-astra") {
+    return active === page ? "#top" : "/news/nothing-platform-gpt-6-3-astra/";
+  }
+  if (page === "nothing-platform-deepseek-1214") {
+    return active === page ? "#top" : "/news/nothing-platform-deepseek-flash-1214/";
   }
   if (page === "product-releases") {
     return active === page ? "#top" : "/news/product-releases/";

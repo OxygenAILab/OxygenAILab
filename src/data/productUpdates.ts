@@ -25,6 +25,28 @@ export const productNames: Record<ProductId, Localized> = {
 
 export const productUpdates: ProductUpdate[] = [
   {
+    id: "nothing-platform-deepseek-flash-1214",
+    sortDate: "2026-12-15",
+    date: "2026年12月15日",
+    product: "platform",
+    status: { zh: "已上线", en: "Available" },
+    title: {
+      zh: "Nothing Platform 已支持 DeepSeek Flash 1214",
+      en: "Nothing Platform now supports DeepSeek Flash 1214",
+    },
+    summary: {
+      zh: "DeepSeek-V4.1-Flash-1214 已接入，延续 MIT 开源权重、deepseek-flash 别名与原计费口径。",
+      en: "DeepSeek-V4.1-Flash-1214 is live with MIT-licensed weights, the deepseek-flash alias, and unchanged pricing.",
+    },
+    detail: {
+      zh: "新版重点提升 Agent、终端任务、长程电脑操作与端到端耗时；现有调用代码无需修改。",
+      en: "The checkpoint improves agentic work, terminal tasks, long-horizon computer use, and end-to-end latency without requiring call-site changes.",
+    },
+    href: "/news/nothing-platform-deepseek-flash-1214/",
+    mediaLabel: "DeepSeek",
+    tone: "platform",
+  },
+  {
     id: "prima-beta-8",
     sortDate: "2026-12-14",
     date: "2026年12月14日",
@@ -83,7 +105,7 @@ export const productUpdates: ProductUpdate[] = [
       zh: "现有用户在 Nothing Platform 中查看当前模型列表与接口说明后即可调用。",
       en: "Existing users can review the current model list and API documentation in Nothing Platform before calling it.",
     },
-    href: siteConfig.nothingPlatformUrl,
+    href: "/news/nothing-platform-gpt-6-3-astra/",
     mediaLabel: "Nothing",
     tone: "platform",
   },

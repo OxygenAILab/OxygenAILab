@@ -100,7 +100,13 @@ export default function ProductReleases() {
               title={item.title.en}
               label={item.mediaLabel}
               category="product"
-              variant={item.id === "nothing-platform-astra" ? 2 : 1}
+              variant={
+                item.id === "nothing-platform-astra"
+                  ? 2
+                  : item.id === "nothing-platform-deepseek-flash-1214"
+                    ? 5
+                    : 1
+              }
             >
               <small>{item.status[locale]}</small>
             </NoiseCover>

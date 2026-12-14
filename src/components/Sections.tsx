@@ -51,6 +51,14 @@ const featureStories: Story[] = [
     coverCategory: "product",
   },
   {
+    title: { zh: "Nothing Platform 已支持 DeepSeek Flash 1214", en: "Nothing Platform supports DeepSeek Flash 1214" },
+    category: { zh: "产品", en: "Product" },
+    date: "2026年12月15日",
+    href: "/news/nothing-platform-deepseek-flash-1214/",
+    coverLabel: "DeepSeek",
+    coverCategory: "product",
+  },
+  {
     title: { zh: "Thanatos 开始投入实验", en: "Thanatos enters experimentation" },
     category: { zh: "研究", en: "Research" },
     date: "2026年12月03日",
@@ -78,6 +86,14 @@ const featureStories: Story[] = [
 
 const latestUpdates: Story[] = [
   {
+    title: { zh: "Nothing Platform 已支持 DeepSeek Flash 1214", en: "Nothing Platform supports DeepSeek Flash 1214" },
+    category: { zh: "产品", en: "Product" },
+    date: "2026年12月15日",
+    href: "/news/nothing-platform-deepseek-flash-1214/",
+    coverLabel: "DeepSeek",
+    coverCategory: "product",
+  },
+  {
     title: { zh: "Prima Beta 8 版本更新公告", en: "Prima Beta 8 release notes" },
     category: { zh: "产品", en: "Product" },
     date: "2026年12月14日",
@@ -97,7 +113,7 @@ const latestUpdates: Story[] = [
     title: { zh: "我们正在建立自己的训练数据集和训练路径", en: "Building our own training datasets and training path" },
     category: { zh: "研究", en: "Research" },
     date: "2026年12月12日",
-    href: "/progress/",
+    href: "/index/building-odysseus-training-path/",
     coverLabel: "Research",
     coverCategory: "research",
   },
@@ -105,7 +121,7 @@ const latestUpdates: Story[] = [
     title: { zh: "Nothing Platform (SG) 已支持 GPT 6.3 Astra!", en: "Nothing Platform (SG) now supports GPT 6.3 Astra" },
     category: { zh: "产品", en: "Product" },
     date: "2026年12月11日",
-    href: siteConfig.nothingPlatformUrl,
+    href: "/news/nothing-platform-gpt-6-3-astra/",
     coverLabel: "Nothing",
     coverCategory: "product",
   },

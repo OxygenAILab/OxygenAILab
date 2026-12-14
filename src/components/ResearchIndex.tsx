@@ -3,7 +3,7 @@ import { ArrowUpDown, LayoutGrid, Rows3, SlidersHorizontal } from "lucide-react"
 import { useI18n } from "../i18n";
 import type { Localized } from "../data/content";
 
-type ResearchType = "all" | "publication" | "conclusion" | "milestone" | "release";
+type ResearchType = "all" | "publication" | "conclusion" | "milestone";
 type ResearchEntry = {
   date: string;
   type: Exclude<ResearchType, "all">;
@@ -17,7 +17,6 @@ const typeLabels: Record<ResearchType, Localized> = {
   publication: { zh: "出版", en: "Publication" },
   conclusion: { zh: "结论", en: "Conclusion" },
   milestone: { zh: "里程碑", en: "Milestone" },
-  release: { zh: "发布", en: "Release" },
 };
 
 const entries: ResearchEntry[] = [
@@ -40,14 +39,7 @@ const entries: ResearchEntry[] = [
     type: "milestone",
     title: { zh: "我们正在建立自己的训练数据集和训练路径", en: "Building our own training datasets and training path" },
     copy: { zh: "围绕长任务、工具调用和上下文连续性建立数据与训练路线。", en: "Building data and training routes around long tasks, tool use, and context continuity." },
-    href: "/progress/",
-  },
-  {
-    date: "2026.12.11",
-    type: "release",
-    title: { zh: "Prima 公测即将开始", en: "Prima public beta is opening soon" },
-    copy: { zh: "Prima 将进入公开测试阶段，开放真实长任务与 Agent 工作流验证。", en: "Prima enters public beta for real long-task and agent-workflow validation." },
-    href: "https://prima.oxygenai.top/",
+    href: "/index/building-odysseus-training-path/",
   },
   {
     date: "2026.12.03",
@@ -55,13 +47,6 @@ const entries: ResearchEntry[] = [
     title: { zh: "Thanatos 开始投入实验", en: "Thanatos enters experimentation" },
     copy: { zh: "Thanatos 从架构讨论进入实验阶段，开始验证可靠性、边界与长任务表现。", en: "Thanatos moves from architecture discussion into experiments on reliability, boundaries, and long tasks." },
     href: "/index/thanatos-prometheus/",
-  },
-  {
-    date: "2026.11.30",
-    type: "release",
-    title: { zh: "OxygenVeriflow 新增生物年龄区间识别", en: "OxygenVeriflow adds biological age-range detection" },
-    copy: { zh: "新增面向合规场景的年龄区间识别能力与验证流程。", en: "Adds age-range detection and validation for compliance-oriented scenarios." },
-    href: "/developers/",
   },
   {
     date: "2026.11.21",

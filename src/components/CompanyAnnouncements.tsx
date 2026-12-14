@@ -83,7 +83,7 @@ const editorialStories: Story[] = [
     sortDate: "2026-12-12",
     category: "research",
     title: { zh: "我们正在建立自己的训练数据集和训练路径", en: "Building our own training datasets and training path" },
-    href: "/progress/",
+    href: "/index/building-odysseus-training-path/",
     coverLabel: "Research",
     coverCategory: "research",
   },
