@@ -18,14 +18,14 @@ type Story = {
 
 const promptHints = {
   zh: [
-    "了解 Prima 如何拆解长任务",
+    "了解 Ariadne 如何让长推理可回滚",
     "查看 OxygenAI 最新研究进展",
     "比较 Prima 各档套餐与积分",
     "了解 OxygenVeriflow 的年龄区间识别",
     "前往 Nothing Platform 接入 API",
   ],
   en: [
-    "See how Prima breaks down long tasks",
+    "See how Ariadne makes long reasoning reversible",
     "Explore the latest OxygenAI research",
     "Compare Prima plans and credits",
     "Learn about OxygenVeriflow age-range detection",
@@ -34,14 +34,22 @@ const promptHints = {
 } as const;
 
 const leadStory: Story = {
-  title: { zh: "隆重介绍 Mnemosyne 技术", en: "Introducing Mnemosyne" },
+  title: { zh: "隆重介绍 Ariadne 技术", en: "Introducing Ariadne" },
   category: { zh: "研究", en: "Research" },
-  href: "/index/introducing-mnemosyne/",
-  coverLabel: "Mnemosyne",
+  href: "/index/introducing-ariadne/",
+  coverLabel: "Ariadne",
   coverCategory: "research",
 };
 
 const featureStories: Story[] = [
+  {
+    title: { zh: "Prima Beta 8 版本更新公告", en: "Prima Beta 8 release notes" },
+    category: { zh: "产品", en: "Product" },
+    date: "2026年12月14日",
+    href: "/news/prima-beta-8/",
+    coverLabel: "Beta 8",
+    coverCategory: "product",
+  },
   {
     title: { zh: "Thanatos 开始投入实验", en: "Thanatos enters experimentation" },
     category: { zh: "研究", en: "Research" },
@@ -70,6 +78,22 @@ const featureStories: Story[] = [
 
 const latestUpdates: Story[] = [
   {
+    title: { zh: "Prima Beta 8 版本更新公告", en: "Prima Beta 8 release notes" },
+    category: { zh: "产品", en: "Product" },
+    date: "2026年12月14日",
+    href: "/news/prima-beta-8/",
+    coverLabel: "Beta 8",
+    coverCategory: "product",
+  },
+  {
+    title: { zh: "隆重介绍 Ariadne 技术", en: "Introducing Ariadne" },
+    category: { zh: "研究", en: "Research" },
+    date: "2026年12月14日",
+    href: "/index/introducing-ariadne/",
+    coverLabel: "Ariadne",
+    coverCategory: "research",
+  },
+  {
     title: { zh: "我们正在建立自己的训练数据集和训练路径", en: "Building our own training datasets and training path" },
     category: { zh: "研究", en: "Research" },
     date: "2026年12月12日",
@@ -83,22 +107,6 @@ const latestUpdates: Story[] = [
     date: "2026年12月11日",
     href: siteConfig.nothingPlatformUrl,
     coverLabel: "Nothing",
-    coverCategory: "product",
-  },
-  {
-    title: { zh: "Prima 公测即将开始", en: "Prima beta is opening soon" },
-    category: { zh: "产品", en: "Product" },
-    date: "2026年12月11日",
-    href: siteConfig.productUrl,
-    coverLabel: "Prima",
-    coverCategory: "product",
-  },
-  {
-    title: { zh: "Prima Beta 测即将开始", en: "Prima beta test is opening soon" },
-    category: { zh: "产品", en: "Product" },
-    date: "2026年12月06日",
-    href: siteConfig.productUrl,
-    coverLabel: "Beta",
     coverCategory: "product",
   },
   {
@@ -120,11 +128,11 @@ const latestUpdates: Story[] = [
 ];
 
 const latestResearch: Story = {
-  title: { zh: "Thanatos 开始投入实验", en: "Thanatos enters experimentation" },
+  title: { zh: "隆重介绍 Ariadne 技术", en: "Introducing Ariadne" },
   category: { zh: "研究", en: "Research" },
-  date: "2026年12月03日",
-  href: "/index/thanatos-prometheus/",
-  coverLabel: "Thanatos",
+  date: "2026年12月14日",
+  href: "/index/introducing-ariadne/",
+  coverLabel: "Ariadne",
   coverCategory: "research",
 };
 

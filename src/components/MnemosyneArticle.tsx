@@ -200,12 +200,12 @@ export default function MnemosyneArticle() {
         <header><h2>{locale === "zh" ? "继续阅读" : "Continue reading"}</h2><a href="/research/index/">查看全部</a></header>
         <div>
           {[
+            ["隆重介绍 Ariadne 技术", "研究 · 2026年12月14日", "/index/introducing-ariadne/", "Ariadne"],
             ["Thanatos 已投入实验", "研究 · 2026年12月13日", "/index/thanatos-prometheus/", "Thanatos"],
-            ["Prima 公测即将开始", "产品 · 2026年12月11日", "/news/product-releases/", "Prima"],
-            ["OxygenVeriflow 新增生物年龄区间识别", "产品 · 2026年11月30日", "/news/product-releases/", "OV"],
+            ["Prima Beta 8 版本更新公告", "产品 · 2026年12月14日", "/news/prima-beta-8/", "Beta 8"],
           ].map(([title, meta, href, label]) => (
             <a href={href} key={title}>
-              <NoiseCover title={title} label={label} category={label === "Prima" || label === "OV" ? "product" : "research"} />
+              <NoiseCover title={title} label={label} category={label === "Beta 8" ? "product" : "research"} />
               <h3>{title}</h3>
               <p>{meta}</p>
               <ArrowUpRight aria-hidden="true" />

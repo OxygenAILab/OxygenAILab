@@ -31,6 +31,8 @@ export type PageKey =
   | "tanatos"
   | "thanatos-article"
   | "mnemosyne-article"
+  | "ariadne-article"
+  | "prima-beta-8"
   | "progress"
   | "news"
   | "product-releases"
@@ -94,6 +96,7 @@ const NAV: NavEntry[] = [
       {
         label: itemLabel("最新进展", "Latest progress"),
         links: [
+          link(itemLabel("Ariadne"), "/index/introducing-ariadne/"),
           link(itemLabel("Mnemosyne"), "/index/introducing-mnemosyne/"),
           link(itemLabel("Odysseus"), "/progress/#odysseus"),
           link(itemLabel("Hypnos"), "/progress/#hypnos"),
@@ -119,6 +122,7 @@ const NAV: NavEntry[] = [
       {
         label: itemLabel("进一步", "Further"),
         links: [
+          link(itemLabel("Prima Beta 8", "Prima Beta 8"), "/news/prima-beta-8/"),
           pageLink(itemLabel("最新资讯", "Latest news"), "product-releases"),
           pageLink(itemLabel("发布说明", "Release notes"), "release-notes"),
           disabledLink(itemLabel("安全", "Safety")),
@@ -218,6 +222,12 @@ function navHref(page: PageKey | undefined, active: PageKey) {
   if (page === "mnemosyne-article") {
     return active === page ? "#top" : "/index/introducing-mnemosyne/";
   }
+  if (page === "ariadne-article") {
+    return active === page ? "#top" : "/index/introducing-ariadne/";
+  }
+  if (page === "prima-beta-8") {
+    return active === page ? "#top" : "/news/prima-beta-8/";
+  }
   if (page === "product-releases") {
     return active === page ? "#top" : "/news/product-releases/";
   }
@@ -256,6 +266,10 @@ function itemIsCurrent(item: NavItem, active: PageKey) {
           ? "/news/company-announcements/"
           : active === "mnemosyne-article"
             ? "/index/introducing-mnemosyne/"
+          : active === "ariadne-article"
+            ? "/index/introducing-ariadne/"
+          : active === "prima-beta-8"
+            ? "/news/prima-beta-8/"
         : `/${active}/`;
   return item.href === path || item.href.startsWith(path);
 }

@@ -5,9 +5,9 @@ import NoiseCover from "./NoiseCover";
 import type { CoverCategory } from "../lib/noiseCover";
 
 const workStories = [
+  { title: "隆重介绍 Ariadne 技术", meta: "研究 · 2026年12月14日", href: "/index/introducing-ariadne/", coverLabel: "Ariadne", coverCategory: "research" as CoverCategory },
+  { title: "Prima Beta 8 版本更新公告", meta: "产品 · 2026年12月14日", href: "/news/prima-beta-8/", coverLabel: "Beta 8", coverCategory: "product" as CoverCategory },
   { title: "Thanatos 已投入实验", meta: "研究 · 2026年12月13日", href: "/index/thanatos-prometheus/", coverLabel: "Thanatos", coverCategory: "research" as CoverCategory },
-  { title: "Prima 公测即将开始", meta: "产品 · 2026年12月11日", href: "/news/product-releases/", coverLabel: "Prima", coverCategory: "product" as CoverCategory },
-  { title: "我们正在建立自己的训练数据集和训练路径", meta: "研究 · 2026年12月12日", href: "/research/index/", coverLabel: "Research", coverCategory: "research" as CoverCategory },
 ];
 
 export default function About() {

@@ -19,6 +19,8 @@ import ResearchIndex from "./components/ResearchIndex";
 import Tanatos from "./components/Tanatos";
 import ThanatosArticle from "./components/ThanatosArticle";
 import MnemosyneArticle from "./components/MnemosyneArticle";
+import AriadneArticle from "./components/AriadneArticle";
+import PrimaBeta8Article from "./components/PrimaBeta8Article";
 import Progress from "./components/Progress";
 import News from "./components/News";
 import ProductReleases from "./components/ProductReleases";
@@ -54,6 +56,8 @@ const pageMap: Partial<Record<PageKey, React.ReactNode>> = {
   tanatos: <Tanatos />,
   "thanatos-article": <ThanatosArticle />,
   "mnemosyne-article": <MnemosyneArticle />,
+  "ariadne-article": <AriadneArticle />,
+  "prima-beta-8": <PrimaBeta8Article />,
   progress: <Progress />,
   news: <News />,
   "product-releases": <ProductReleases />,

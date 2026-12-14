@@ -23,6 +23,8 @@
   <url><loc>https://oxygenai.top/news/product-releases/</loc><priority>0.8</priority></url>
   <url><loc>https://oxygenai.top/products/release-notes/</loc><priority>0.8</priority></url>
   <url><loc>https://oxygenai.top/index/introducing-mnemosyne/</loc><priority>0.8</priority></url>
+  <url><loc>https://oxygenai.top/index/introducing-ariadne/</loc><priority>0.8</priority></url>
+  <url><loc>https://oxygenai.top/news/prima-beta-8/</loc><priority>0.8</priority></url>
   <url><loc>https://oxygenai.top/developers/</loc><priority>0.8</priority></url>
   <url><loc>https://oxygenai.top/contact/</loc><priority>0.6</priority></url>
   <url><loc>https://oxygenai.top/privacy/</loc><priority>0.5</priority></url>

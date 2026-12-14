@@ -38,9 +38,12 @@ export default function ThanatosArticle() {
       <section className="container tanatos-related">
         <header><h2>{locale === "zh" ? "继续阅读" : "Continue reading"}</h2><a href="/research/index/">查看全部</a></header>
         <div>
-          {["Prima 公测即将开始|产品 · 2026年12月11日|Prima|product", "我们正在建立自己的训练数据集和训练路径|研究 · 2026年12月12日|Research|research", "OxygenVeriflow 新增生物年龄区间识别|产品 · 2026年11月30日|OV|product"].map((item) => {
-            const [title, meta, coverLabel, category] = item.split("|") as [string, string, string, "research" | "product"];
-            return <a href="/research/index/" key={title}><NoiseCover className="tanatos-related-media" title={title} label={coverLabel} category={category} /><h3>{title}</h3><p>{meta}</p><ArrowUpRight aria-hidden="true" /></a>;
+          {[
+            ["隆重介绍 Ariadne 技术", "研究 · 2026年12月14日", "/index/introducing-ariadne/", "Ariadne", "research"],
+            ["Prima Beta 8 版本更新公告", "产品 · 2026年12月14日", "/news/prima-beta-8/", "Beta 8", "product"],
+            ["隆重介绍 Mnemosyne 技术", "研究 · 2026年12月13日", "/index/introducing-mnemosyne/", "Mnemosyne", "research"],
+          ].map(([title, meta, href, coverLabel, category]) => {
+            return <a href={href} key={title}><NoiseCover className="tanatos-related-media" title={title} label={coverLabel} category={category as "research" | "product"} /><h3>{title}</h3><p>{meta}</p><ArrowUpRight aria-hidden="true" /></a>;
           })}
         </div>
       </section>

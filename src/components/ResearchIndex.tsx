@@ -22,6 +22,13 @@ const typeLabels: Record<ResearchType, Localized> = {
 
 const entries: ResearchEntry[] = [
   {
+    date: "2026.12.14",
+    type: "publication",
+    title: { zh: "隆重介绍 Ariadne 技术", en: "Introducing Ariadne" },
+    copy: { zh: "把长推理切成可提交、可判分、可回滚的段，并用两套任务检验收益边界。", en: "Turning long reasoning into commit-ready, scored, rollback-capable segments and testing where the gains hold." },
+    href: "/index/introducing-ariadne/",
+  },
+  {
     date: "2026.12.13",
     type: "publication",
     title: { zh: "隆重介绍 Mnemosyne 技术", en: "Introducing Mnemosyne" },

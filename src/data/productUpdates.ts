@@ -25,6 +25,28 @@ export const productNames: Record<ProductId, Localized> = {
 
 export const productUpdates: ProductUpdate[] = [
   {
+    id: "prima-beta-8",
+    sortDate: "2026-12-14",
+    date: "2026年12月14日",
+    product: "prima",
+    status: { zh: "Beta 8", en: "Beta 8" },
+    title: {
+      zh: "Prima BetaA / BetaB 版本更新公告｜v26.0 Beta 8",
+      en: "Prima BetaA / BetaB release notes | v26.0 Beta 8",
+    },
+    summary: {
+      zh: "Harness 第二代重写、通知中心与额度面板、输入框底层重设计，以及定时任务临时下线。",
+      en: "Harness rewrite, in-client notifications and quota, composer refactor, and temporary scheduler removal.",
+    },
+    detail: {
+      zh: "Build 1078 同时面向 BetaA 与 BetaB 推送，先保留稳定基础能力，再按每日提交逐步恢复被裁剪的功能。",
+      en: "Build 1078 ships to BetaA and BetaB with a stable core and a daily restoration path for temporarily removed features.",
+    },
+    href: "/news/prima-beta-8/",
+    mediaLabel: "Beta 8",
+    tone: "prima",
+  },
+  {
     id: "prima-public-beta",
     sortDate: "2026-12-11",
     date: "2026年12月11日",

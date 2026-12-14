@@ -5596,11 +5596,26 @@ input,
   color: var(--ink);
   font-weight: 600;
 }
+.mnemosyne-list {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding-left: 1.2rem;
+  color: var(--ink-2);
+  font-size: 1rem;
+  line-height: 1.85;
+  list-style: disc;
+}
+.mnemosyne-list li {
+  padding-left: 2px;
+}
 .mnemosyne-body figure {
   margin: 42px 0 48px;
 }
 .mnemosyne-body figure img {
   width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
   background: var(--bg-alt);
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -5641,6 +5656,10 @@ input,
 .mnemosyne-body th:not(:first-child) {
   text-align: right;
   font-variant-numeric: tabular-nums;
+}
+.ariadne-mapping-table td,
+.ariadne-mapping-table th {
+  text-align: left;
 }
 .mnemosyne-note {
   color: var(--ink-3) !important;
