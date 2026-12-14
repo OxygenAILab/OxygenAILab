@@ -1,34 +1,46 @@
 import { ArrowUpRight } from "lucide-react";
 import { useI18n } from "../i18n";
+import { MnemosyneFigure } from "./ArticleFigures";
+import { MnemosyneEnglishBody } from "./ArticleEnglishBodies";
 import NoiseCover from "./NoiseCover";
 
-const sections = [
-  ["origin", "我们最初想错了一件事"],
-  ["unit", "记忆的单位不是会话，是段落"],
-  ["protocol", "主导变量是作答协议"],
-  ["retraction", "我们作废过自己的一个结论"],
-  ["architecture", "Mnemosyne-2026"],
-  ["numbers", "数字"],
-  ["boundaries", "边界"],
-  ["name", "名字"],
-] as const;
+const sections = {
+  zh: [
+    ["origin", "我们最初想错了一件事"],
+    ["unit", "记忆的单位不是会话，是段落"],
+    ["protocol", "主导变量是作答协议"],
+    ["retraction", "我们作废过自己的一个结论"],
+    ["architecture", "Mnemosyne-2026"],
+    ["numbers", "数字"],
+    ["boundaries", "边界"],
+    ["name", "名字"],
+  ],
+  en: [
+    ["origin", "The first assumption"],
+    ["unit", "Paragraphs, not sessions"],
+    ["protocol", "Answer protocol"],
+    ["retraction", "A retracted conclusion"],
+    ["architecture", "Mnemosyne-2026"],
+    ["numbers", "Numbers"],
+    ["boundaries", "Boundaries"],
+    ["name", "The name"],
+  ],
+} as const;
 
 function Figure({
   id,
   number,
-  src,
-  alt,
+  kind,
   children,
 }: {
   id: string;
   number: string;
-  src: string;
-  alt: string;
+  kind: "unit" | "effects" | "noise" | "architecture" | "cost";
   children: React.ReactNode;
 }) {
   return (
     <figure id={id}>
-      <img src={src} alt={alt} loading="lazy" />
+      <MnemosyneFigure kind={kind} />
       <figcaption><b>{number}</b>{children}</figcaption>
     </figure>
   );
@@ -36,13 +48,14 @@ function Figure({
 
 export default function MnemosyneArticle() {
   const { locale } = useI18n();
+  const english = locale === "en";
   return (
     <main id="main" className="mnemosyne-page">
       <article className="mnemosyne-article">
         <header className="container mnemosyne-hero">
           <p>{locale === "zh" ? "2026年12月 · 研究" : "December 2026 · Research"}</p>
           <h1>{locale === "zh" ? "隆重介绍 Mnemosyne 技术" : "Introducing Mnemosyne"}</h1>
-          <p>OxygenAI Lab · Mnemosyne-2026（原 StreamingMemo）</p>
+          <p>{english ? "OxygenAI Lab · Mnemosyne-2026 (formerly StreamingMemo)" : "OxygenAI Lab · Mnemosyne-2026（原 StreamingMemo）"}</p>
           <NoiseCover
             className="mnemosyne-hero-cover"
             title="Introducing Mnemosyne"
@@ -52,12 +65,14 @@ export default function MnemosyneArticle() {
         </header>
 
         <div className="container mnemosyne-layout">
-          <aside className="mnemosyne-toc" aria-label="文章目录">
-            <p>文章目录</p>
-            {sections.map(([id, title]) => <a key={id} href={`#${id}`}>{title}</a>)}
+          <aside className="mnemosyne-toc" aria-label={english ? "Table of contents" : "文章目录"}>
+            <p>{english ? "Contents" : "文章目录"}</p>
+            {sections[locale].map(([id, title]) => <a key={id} href={`#${id}`}>{title}</a>)}
           </aside>
 
           <div className="mnemosyne-body">
+            {english ? <MnemosyneEnglishBody /> : (
+              <>
             <p>
               一个记忆系统的成败，很少取决于它能装下多少。我们在 500 道题上反复验证了这件事：让模型看到更多历史，几乎没有让它答得更好。真正改变结果的，是我们决定让它看到哪一段，以及它在证据不足时被允许说什么。
             </p>
@@ -83,7 +98,7 @@ export default function MnemosyneArticle() {
               <p>
                 原因不神秘。一个会话两三千词元，答案往往只有一句话。给整个会话打分，等于把信号和它周围的噪声一起平均；平均之后，正确的那一段就不再突出。增益几乎全部落在多会话题上（<strong>+15.0pp</strong>）——这类题需要把分散在不同会话里的几段事实拼起来，会话级检索最容易在这里把关键段落稀释掉。
               </p>
-              <Figure id="figure-1" number="图一" src="/articles/mnemosyne-2026/figures/fig-01-unit.png" alt="检索单位：同一份历史，两种取法">
+              <Figure id="figure-1" number="图一" kind="unit">
                 两条检索路径在同一份历史上取回几乎同样多的词元：上行取回 2 个完整会话，下行取回 10 个段落。<b>上行带着答案，也带着把答案稀释掉的全部上下文。</b>图为机制示意，数字取自 500 题同批配对结果。
               </Figure>
             </section>
@@ -103,7 +118,7 @@ export default function MnemosyneArticle() {
               <p>
                 所以更准确的说法是：检索决定模型能不能看到证据，协议决定它看到之后敢不敢用。前者是系统问题，后者是行为问题，两者不能互相替代——这也是我们最终把“有支持就作答、从未提及才弃答”写成固定协议的原因。
               </p>
-              <Figure id="figure-2" number="图二" src="/articles/mnemosyne-2026/figures/fig-02-effects.png" alt="两个效应，三个骨干">
+              <Figure id="figure-2" number="图二" kind="effects">
                 左：证据不变，只换作答协议，三个骨干的增益依次为 +21.8、+5.4、+0.4 个百分点。右：协议不变，只换检索表示，三个骨干的落差精确地都是 5.8pp。<b>左图说明协议效应是骨干特定的；右图说明表示差距是系统性的。</b>左图数值为 oracle 上下文下的默认对必须作答，右图为 balanced 协议下的 oracle 对段落 top-10。
               </Figure>
             </section>
@@ -119,7 +134,7 @@ export default function MnemosyneArticle() {
               <p>
                 从那以后，我们只接受两种证据：同批次的配对检验（McNemar），和远超噪声门槛的效应。按这个标准，站得住的只剩两个——作答协议的 +16.9 / +18.1 / +25.3pp（三组独立重复，最小值是门槛的 2.8 倍），以及“检索预算饱和”这个负结果：top-10 加到 top-20，词元翻倍，正确率 0.790→0.786，p=0.89。
               </p>
-              <Figure id="figure-3" number="图三" src="/articles/mnemosyne-2026/figures/fig-03-noise.png" alt="噪声地板与效应量">
+              <Figure id="figure-3" number="图三" kind="noise">
                 横轴是效应量。灰带是同配置跨批次重跑的实测波动；虚线是 6pp 门槛。<b>段落检索的 +5.8pp 正好压在门槛上</b>——它能成立，靠的是同批 500 题的配对检验，而不是跨批比较。三个红点是作答协议在三次独立重复中的增益，全部越过门槛两倍以上。
               </Figure>
             </section>
@@ -139,7 +154,7 @@ export default function MnemosyneArticle() {
               <p>
                 流式路径与离线路径在 500 题上逐题等价（TF-IDF 路径 500/500）；语义路径完成探针级集成，活跃索引 19.7% 时，金标覆盖 1.000。
               </p>
-              <Figure id="figure-4" number="图四" src="/articles/mnemosyne-2026/figures/fig-04-architecture.png" alt="三层记忆">
+              <Figure id="figure-4" number="图四" kind="architecture">
                 写入只走一次，存储按冷热分层，读取把三层当成一个索引来用。<b>压缩的位置从“回答”挪到了“存储”</b>——这是我们从负结果里得到的唯一正确的用法。图为结构示意，词元数为默认预算。
               </Figure>
             </section>
@@ -162,7 +177,7 @@ export default function MnemosyneArticle() {
               <p className="mnemosyne-note">
                 LLM 判分为各骨干自判，与榜首榜单的 GPT-4o 跨模型判分不完全可比；客观列是跨骨干一致的口径。M 规模上，同配置相对 TF-IDF：客观 +6.2pp，LLM +4.0pp（p=0.0225）。
               </p>
-              <Figure id="figure-5" number="图五" src="/articles/mnemosyne-2026/figures/fig-05-cost.png" alt="成本与精度">
+              <Figure id="figure-5" number="图五" kind="cost">
                 横轴是成本，纵轴是正确率。<b>把预算从 27k 加到 53k，点只向右移动，不向上移动。</b>oracle（左边两颗）用最少的词元拿到最高的分数，因为它不需要检索——它是上界，不是产品。图为两批同协议实验的合并示意，橙色为 DeepSeek 批次，青色为 glm 批次。
               </Figure>
             </section>
@@ -192,18 +207,26 @@ export default function MnemosyneArticle() {
             <footer>
               Mnemosyne-2026 · 原 StreamingMemo。数据来自 LongMemEval-S（500 题）与 LongMemEval-M（500 题，约 475 会话/例），三个骨干、多次全量复跑。图中分数为客观匹配口径，LLM 判分另列。本文为技术介绍，不构成基准榜单声明；与已发表系统的同协议对比尚未完成。
             </footer>
+              </>
+            )}
           </div>
         </div>
       </article>
 
       <section className="container mnemosyne-related">
-        <header><h2>{locale === "zh" ? "继续阅读" : "Continue reading"}</h2><a href="/research/index/">查看全部</a></header>
+        <header><h2>{locale === "zh" ? "继续阅读" : "Continue reading"}</h2><a href="/research/index/">{english ? "View all" : "查看全部"}</a></header>
         <div>
-          {[
-            ["隆重介绍 Ariadne 技术", "研究 · 2026年12月14日", "/index/introducing-ariadne/", "Ariadne"],
-            ["Thanatos 已投入实验", "研究 · 2026年12月13日", "/index/thanatos-prometheus/", "Thanatos"],
-            ["Prima Beta 8 版本更新公告", "产品 · 2026年12月14日", "/news/prima-beta-8/", "Beta 8"],
-          ].map(([title, meta, href, label]) => (
+          {(english
+            ? [
+                ["Introducing Ariadne", "Research · 14 Dec 2026", "/index/introducing-ariadne/", "Ariadne"],
+                ["Thanatos enters experimentation", "Research · 13 Dec 2026", "/index/thanatos-prometheus/", "Thanatos"],
+                ["Prima Beta 8 release notes", "Product · 14 Dec 2026", "/news/prima-beta-8/", "Beta 8"],
+              ]
+            : [
+                ["隆重介绍 Ariadne 技术", "研究 · 2026年12月14日", "/index/introducing-ariadne/", "Ariadne"],
+                ["Thanatos 已投入实验", "研究 · 2026年12月13日", "/index/thanatos-prometheus/", "Thanatos"],
+                ["Prima Beta 8 版本更新公告", "产品 · 2026年12月14日", "/news/prima-beta-8/", "Beta 8"],
+              ]).map(([title, meta, href, label]) => (
             <a href={href} key={title}>
               <NoiseCover title={title} label={label} category={label === "Beta 8" ? "product" : "research"} />
               <h3>{title}</h3>

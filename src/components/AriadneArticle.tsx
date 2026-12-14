@@ -1,37 +1,52 @@
 import { ArrowUpRight } from "lucide-react";
 import { useI18n } from "../i18n";
+import { AriadneFigure } from "./ArticleFigures";
+import { AriadneEnglishBody } from "./ArticleEnglishBodies";
 import NoiseCover from "./NoiseCover";
 
-const sections = [
-  ["origin", "我们最初想错了一件事"],
-  ["seam", "缝"],
-  ["product", "三个因子"],
-  ["loop", "一段怎么转"],
-  ["hmmt", "不该切的题"],
-  ["sched", "必须试错的题"],
-  ["void", "作废过三次"],
-  ["cross", "跨模型"],
-  ["boundaries", "边界"],
-  ["name", "名字"],
-  ["references", "参考资料"],
-] as const;
+const sections = {
+  zh: [
+    ["origin", "我们最初想错了一件事"],
+    ["seam", "缝"],
+    ["product", "三个因子"],
+    ["loop", "一段怎么转"],
+    ["hmmt", "不该切的题"],
+    ["sched", "必须试错的题"],
+    ["void", "作废过三次"],
+    ["cross", "跨模型"],
+    ["boundaries", "边界"],
+    ["name", "名字"],
+    ["references", "参考资料"],
+  ],
+  en: [
+    ["origin", "The first assumption"],
+    ["seam", "The seam"],
+    ["product", "Three factors"],
+    ["loop", "One segment"],
+    ["hmmt", "The task that should not be cut"],
+    ["sched", "The task that needs trial"],
+    ["void", "Three invalidated runs"],
+    ["cross", "Across models"],
+    ["boundaries", "Boundaries"],
+    ["name", "The name"],
+    ["references", "References"],
+  ],
+} as const;
 
 function Figure({
   id,
   number,
-  src,
-  alt,
+  kind,
   children,
 }: {
   id: string;
   number: string;
-  src: string;
-  alt: string;
+  kind: "seam" | "product" | "loop" | "hmmt" | "sched" | "cross";
   children: React.ReactNode;
 }) {
   return (
     <figure id={id}>
-      <img src={src} alt={alt} loading="lazy" />
+      <AriadneFigure kind={kind} />
       <figcaption><b>{number}</b>{children}</figcaption>
     </figure>
   );
@@ -39,13 +54,14 @@ function Figure({
 
 export default function AriadneArticle() {
   const { locale } = useI18n();
+  const english = locale === "en";
   return (
     <main id="main" className="mnemosyne-page ariadne-page">
       <article className="mnemosyne-article">
         <header className="container mnemosyne-hero">
           <p>{locale === "zh" ? "2026年12月 · 研究" : "December 2026 · Research"}</p>
           <h1>{locale === "zh" ? "隆重介绍 Ariadne 技术" : "Introducing Ariadne"}</h1>
-          <p>OxygenAI Lab · Ariadne-2026（机制名 SEAM）</p>
+          <p>{english ? "OxygenAI Lab · Ariadne-2026 (mechanism: SEAM)" : "OxygenAI Lab · Ariadne-2026（机制名 SEAM）"}</p>
           <NoiseCover
             className="mnemosyne-hero-cover"
             title="Introducing Ariadne"
@@ -56,12 +72,14 @@ export default function AriadneArticle() {
         </header>
 
         <div className="container mnemosyne-layout">
-          <aside className="mnemosyne-toc" aria-label="文章目录">
-            <p>文章目录</p>
-            {sections.map(([id, title]) => <a key={id} href={`#${id}`}>{title}</a>)}
+          <aside className="mnemosyne-toc" aria-label={english ? "Table of contents" : "文章目录"}>
+            <p>{english ? "Contents" : "文章目录"}</p>
+            {sections[locale].map(([id, title]) => <a key={id} href={`#${id}`}>{title}</a>)}
           </aside>
 
           <div className="mnemosyne-body">
+            {english ? <AriadneEnglishBody /> : (
+              <>
             <p>
               一个推理系统的上限，很少取决于它能想多久。我们在两套任务上反复验证了这件事：给模型更多时间，几乎没让它变得更好；真正改变结果的，是我们决定在哪里把它打断，以及打断之后它能不能立刻知道自己错了。
             </p>
@@ -93,7 +111,7 @@ export default function AriadneArticle() {
               <p>
                 <strong>SEAM</strong>（Segmented Execution with Adaptive Monitoring）——把它缝成可提交、可验收的接缝。
               </p>
-              <Figure id="figure-1" number="图一" src="/articles/ariadne-2026/figures/fig1-seam.png" alt="一条长推理被缝成五段，段末各落一个锚点与一个分数">
+              <Figure id="figure-1" number="图一" kind="seam">
                 上一行是不可观测的整体；下一行把它变成五个可观测的局部。<b>切点即提交点：每段结束立即执行工具、立即判分，把分数带进下一段。</b>
               </Figure>
               <p>
@@ -106,7 +124,7 @@ export default function AriadneArticle() {
 
             <section id="product">
               <h2><span>03</span>三个因子</h2>
-              <Figure id="figure-2" number="图二" src="/articles/ariadne-2026/figures/fig2-product.png" alt="轮数与反馈质量共同决定收益面积">
+              <Figure id="figure-2" number="图二" kind="product">
                 横轴是轮数，纵轴是反馈质量，面积就是乘积。<b>同一个模型、同一套工具，只有切法不同，面积能差一个量级。</b>
               </Figure>
               <p>工程层能动手的只有后两项：</p>
@@ -121,7 +139,7 @@ export default function AriadneArticle() {
 
             <section id="loop">
               <h2><span>04</span>一段是怎么转的</h2>
-              <Figure id="figure-6" number="图六" src="/articles/ariadne-2026/figures/fig6-loop.png" alt="一段的六步闭环与回滚分支">
+              <Figure id="figure-6" number="图六" kind="loop">
                 每段只接受一个动作。执行完立刻判分，分数决定下一段带什么简报出发。
               </Figure>
               <p>三个机制让它不空转，每一个都是被真实失败逼出来的：</p>
@@ -142,7 +160,7 @@ export default function AriadneArticle() {
                 题集用 HMMT November 2026。这场竞赛 2026-11-07 举办，晚于 DeepSeek Flash 的发布日 2026-10-17——<strong>没有任何模型见过它</strong>。六道题，同任务、同预算，唯一变量是模式。
               </p>
               <p>第一次跑完，数据漂亮得可疑：省 45% token、快 74%。重复三次之后：</p>
-              <Figure id="figure-3" number="图三" src="/articles/ariadne-2026/figures/fig3-hmmt.png" alt="HMMT 两臂 token 中位数与四分位距">
+              <Figure id="figure-3" number="图三" kind="hmmt">
                 中位数几乎重合（54,754 对 55,463），而 SEAM 的四分位距是原生的 3.4 倍。<b>同一配置两次跑能差 2.8 倍 token——单跑不能用来比成本。</b>
               </Figure>
               <p>
@@ -159,7 +177,7 @@ export default function AriadneArticle() {
               <p>
                 这让最直觉的解反而很差：把一整族塞进一台机器，族与族之间每次切换都要付 80 以上。正确形态是每台机器吃环上一段连续弧、按弧内顺序轮转。<strong>结构不写在题面里，只能从数据里看出来。</strong>
               </p>
-              <Figure id="figure-4" number="图四" src="/articles/ariadne-2026/figures/fig4-ladder.png" alt="调度任务从 9,399 到 5,434 的标尺阶梯">
+              <Figure id="figure-4" number="图四" kind="sched">
                 门槛从 6,433 抬到 5,600，理由只有一个：agent 跑到了 5,478，离负载下界只差 0.8%。<b>抬完之后，1.0 必须靠真搜索拿到——一次成型的直觉解最多 0.42。</b>
               </Figure>
               <div className="mnemosyne-table-wrap">
@@ -209,7 +227,7 @@ export default function AriadneArticle() {
               <p>
                 我们一度以为存在「模型分层」：DeepSeek 是动作层，GLM 是思考层，前者适合 SEAM，后者不适合。
               </p>
-              <Figure id="figure-5" number="图五" src="/articles/ariadne-2026/figures/fig5-crossmodel.png" alt="两个模型与两类任务之间的墙钟比值">
+              <Figure id="figure-5" number="图五" kind="cross">
                 同一个 GLM，在 HMMT 上慢 58%，在调度上快 79%。<b>决定形态的是任务，不是模型。</b>
               </Figure>
               <p>
@@ -281,18 +299,26 @@ export default function AriadneArticle() {
             <footer>
               Ariadne-2026 · 机制名 SEAM。数据来自 HMMT November 2026（六题）与 sched_multi（12 机 600 任务），DeepSeek V4.1 Flash 与 GLM 5.3 Flash，多次全量复跑。本文为技术介绍，不构成基准榜单声明；跨批次的绝对数字不可比，只相信同批对照。
             </footer>
+              </>
+            )}
           </div>
         </div>
       </article>
 
       <section className="container mnemosyne-related">
-        <header><h2>{locale === "zh" ? "继续阅读" : "Continue reading"}</h2><a href="/research/index/">查看全部</a></header>
+        <header><h2>{locale === "zh" ? "继续阅读" : "Continue reading"}</h2><a href="/research/index/">{english ? "View all" : "查看全部"}</a></header>
         <div>
-          {[
-            ["Prima Beta 8 版本更新公告", "产品 · 2026年12月14日", "/news/prima-beta-8/", "Prima Beta 8", "product"],
-            ["隆重介绍 Mnemosyne 技术", "研究 · 2026年12月13日", "/index/introducing-mnemosyne/", "Mnemosyne", "research"],
-            ["Thanatos 已投入实验", "研究 · 2026年12月13日", "/index/thanatos-prometheus/", "Thanatos", "research"],
-          ].map(([title, meta, href, label, category]) => (
+          {(english
+            ? [
+                ["Prima Beta 8 release notes", "Product · 14 Dec 2026", "/news/prima-beta-8/", "Prima Beta 8", "product"],
+                ["Introducing Mnemosyne", "Research · 13 Dec 2026", "/index/introducing-mnemosyne/", "Mnemosyne", "research"],
+                ["Thanatos enters experimentation", "Research · 13 Dec 2026", "/index/thanatos-prometheus/", "Thanatos", "research"],
+              ]
+            : [
+                ["Prima Beta 8 版本更新公告", "产品 · 2026年12月14日", "/news/prima-beta-8/", "Prima Beta 8", "product"],
+                ["隆重介绍 Mnemosyne 技术", "研究 · 2026年12月13日", "/index/introducing-mnemosyne/", "Mnemosyne", "research"],
+                ["Thanatos 已投入实验", "研究 · 2026年12月13日", "/index/thanatos-prometheus/", "Thanatos", "research"],
+              ]).map(([title, meta, href, label, category]) => (
             <a href={href} key={title}>
               <NoiseCover title={title} label={label} category={category as "research" | "product"} />
               <h3>{title}</h3>

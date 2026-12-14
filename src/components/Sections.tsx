@@ -59,12 +59,12 @@ const featureStories: Story[] = [
     coverCategory: "research",
   },
   {
-    title: { zh: "Prima 公测即将开始", en: "Prima beta is opening soon" },
-    category: { zh: "产品", en: "Product" },
-    date: "2026年12月11日",
-    href: siteConfig.productUrl,
-    coverLabel: "Prima",
-    coverCategory: "product",
+    title: { zh: "隆重介绍 Mnemosyne 技术", en: "Introducing Mnemosyne" },
+    category: { zh: "研究", en: "Research" },
+    date: "2026年12月13日",
+    href: "/index/introducing-mnemosyne/",
+    coverLabel: "Mnemosyne",
+    coverCategory: "research",
   },
   {
     title: { zh: "OxygenVeriflow 新增生物年龄区间识别", en: "OxygenVeriflow adds biological age-range detection" },

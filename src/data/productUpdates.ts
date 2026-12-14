@@ -35,12 +35,12 @@ export const productUpdates: ProductUpdate[] = [
       en: "Prima BetaA / BetaB release notes | v26.0 Beta 8",
     },
     summary: {
-      zh: "Harness 第二代重写、通知中心与额度面板、输入框底层重设计，以及定时任务临时下线。",
-      en: "Harness rewrite, in-client notifications and quota, composer refactor, and temporary scheduler removal.",
+      zh: "Harness 第二代重写、通知中心与额度面板、多端视觉统一、长上下文链路优化、Mnemosyne 升级，以及 Thanatos Preview Alpha 6 灰度开放。",
+      en: "Harness rewrite, in-client notifications and quota, a unified cross-platform visual system, long-context transport improvements, Mnemosyne, and Thanatos Preview Alpha 6.",
     },
     detail: {
-      zh: "Build 1078 同时面向 BetaA 与 BetaB 推送，先保留稳定基础能力，再按每日提交逐步恢复被裁剪的功能。",
-      en: "Build 1078 ships to BetaA and BetaB with a stable core and a daily restoration path for temporarily removed features.",
+      zh: "Build 1078 同时面向 BetaA 与 BetaB 推送；StreamingMemo 正式升级为 Mnemosyne，并保留稳定的逐日恢复节奏。",
+      en: "Build 1078 ships to BetaA and BetaB; StreamingMemo now becomes Mnemosyne while the stable daily restoration path continues.",
     },
     href: "/news/prima-beta-8/",
     mediaLabel: "Beta 8",
