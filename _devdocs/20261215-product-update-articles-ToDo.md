@@ -28,3 +28,14 @@
 - Chinese and English article bodies both render through the language switch.
 - Product feed, company news, release notes, sitemap, RSS, and footer navigation
   point to the five new pages.
+
+## Deployment
+
+- Production commit: `6cebc4b`.
+- HK live assets: `main-DsU94j9o.js`, `main-DawrZNdz.css`.
+- Pre-deploy backup:
+  `/opt/1panel/www/sites/oxygenai.top/backups/index-before-20261215-product-updates-060529.tar.gz`.
+- Backup SHA-256:
+  `ef8388728a9396526f1a150294bcd6bf8bdc175684d251e1a3f7128786d989f9`.
+- The verified old release directory and temporary upload archive were removed;
+  the compressed production backup was retained.
