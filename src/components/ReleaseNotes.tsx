@@ -1,4 +1,5 @@
 import {
+  ArrowUpRight,
   ArrowUpDown,
   Check,
   ChevronDown,
@@ -132,6 +133,7 @@ export default function ReleaseNotes() {
       <section className="container release-notes-list" aria-live="polite">
         {visible.map((item) => {
           const isExpanded = expanded.includes(item.id);
+          const sourceIsExternal = /^https?:\/\//.test(item.href);
           return (
             <article className="release-note-row" key={item.id}>
               <div className="release-note-meta">
@@ -164,9 +166,18 @@ export default function ReleaseNotes() {
                   <ChevronDown aria-hidden="true" />
                 </button>
               </div>
-              <a className="release-note-source" href={item.href} target="_blank" rel="noopener noreferrer">
-                {locale === "zh" ? "查看来源" : "View source"}
-                <ExternalLink aria-hidden="true" />
+              <a
+                className="release-note-source"
+                href={item.href}
+                target={sourceIsExternal ? "_blank" : undefined}
+                rel={sourceIsExternal ? "noopener noreferrer" : undefined}
+              >
+                {sourceIsExternal
+                  ? locale === "zh" ? "查看来源" : "View source"
+                  : locale === "zh" ? "阅读全文" : "Read article"}
+                {sourceIsExternal
+                  ? <ExternalLink aria-hidden="true" />
+                  : <ArrowUpRight aria-hidden="true" />}
               </a>
             </article>
           );

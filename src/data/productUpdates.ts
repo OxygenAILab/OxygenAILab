@@ -1,4 +1,3 @@
-import { siteConfig } from "../config";
 import type { Localized } from "./content";
 
 export type ProductId = "prima" | "platform" | "veriflow";
@@ -73,7 +72,7 @@ export const productUpdates: ProductUpdate[] = [
     sortDate: "2026-12-11",
     date: "2026年12月11日",
     product: "prima",
-    status: { zh: "即将开放", en: "Opening soon" },
+    status: { zh: "预约开放", en: "Reservations open" },
     title: { zh: "Prima 公测即将开始", en: "Prima public beta is opening soon" },
     summary: {
       zh: "Prima 将进入公开测试阶段，开放真实长任务与 Agent 工作流验证。",
@@ -83,7 +82,7 @@ export const productUpdates: ProductUpdate[] = [
       zh: "公测将继续围绕长任务连续性、工具调用和真实工作流展开验证，具体开放时间以 Prima 官网为准。",
       en: "The beta will continue validating long-task continuity, tool use, and real workflows. Timing follows the Prima website.",
     },
-    href: siteConfig.productUrl,
+    href: "/news/prima-public-beta/",
     mediaLabel: "Prima",
     tone: "prima",
   },
@@ -114,7 +113,7 @@ export const productUpdates: ProductUpdate[] = [
     sortDate: "2026-12-06",
     date: "2026年12月06日",
     product: "prima",
-    status: { zh: "预告", en: "Preview" },
+    status: { zh: "测试中", en: "Testing" },
     title: { zh: "Prima Beta 测试即将开始", en: "Prima beta testing is opening soon" },
     summary: {
       zh: "Prima Beta 测试进入准备阶段，后续信息统一在产品官网发布。",
@@ -124,7 +123,7 @@ export const productUpdates: ProductUpdate[] = [
       zh: "测试阶段将优先验证真实任务中的上下文连续性、工具调用和任务收敛表现。",
       en: "The test phase prioritizes context continuity, tool use, and task convergence in real work.",
     },
-    href: siteConfig.productUrl,
+    href: "/news/prima-beta-test/",
     mediaLabel: "Beta",
     tone: "prima",
   },
@@ -133,20 +132,20 @@ export const productUpdates: ProductUpdate[] = [
     sortDate: "2026-11-30",
     date: "2026年11月30日",
     product: "veriflow",
-    status: { zh: "可用", en: "Available" },
+    status: { zh: "实验预览", en: "Experimental preview" },
     title: {
       zh: "OxygenVeriflow 新增生物年龄区间识别",
-      en: "OxygenVeriflow adds biological age-range detection",
+      en: "OxygenVeriflow adds experimental age range detection",
     },
     summary: {
-      zh: "新增面向合规场景的年龄区间识别能力与验证流程。",
-      en: "Adds age-range detection and validation for compliance-oriented scenarios.",
+      zh: "OV-01 在浏览器本地完成年龄区间估算，服务端只接收派生摘要；结果不是法定年龄或 KYC 结论。",
+      en: "OV-01 estimates age ranges in the browser and sends only derived summaries to the server. Results are not legal-age or KYC conclusions.",
     },
     detail: {
-      zh: "该能力输出年龄区间而非精确年龄，适用于需要降低敏感数据暴露的人机验证与合规流程。",
-      en: "The feature returns age ranges instead of exact ages for verification and compliance flows that should minimize sensitive-data exposure.",
+      zh: "实验入口位于 test-ov01.oxygenai.top；原始画面、模板与 Embedding 不上传，KYC Provider 当前均未配置。",
+      en: "The lab is available at test-ov01.oxygenai.top. Raw media, templates, and embeddings are not uploaded, and KYC providers remain unconfigured.",
     },
-    href: siteConfig.nothingPlatformUrl,
+    href: "/news/oxygenveriflow-age-range/",
     mediaLabel: "OV",
     tone: "veriflow",
   },
@@ -165,7 +164,7 @@ export const productUpdates: ProductUpdate[] = [
       zh: "调研围绕使用习惯、痛点和服务期待展开，入选用户有机会提前体验产品。",
       en: "Research covers usage habits, pain points, and service expectations. Selected users may access the product early.",
     },
-    href: siteConfig.betaUrl,
+    href: "/news/prima-beta-research/",
     mediaLabel: "Research",
     tone: "prima",
   },
@@ -187,7 +186,7 @@ export const productUpdates: ProductUpdate[] = [
       zh: "正式开通前，具体额度与条款仍可能根据实际运行情况调整。",
       en: "Allocations and terms may still change before general availability.",
     },
-    href: "https://prima.oxygenai.top/pricing/",
+    href: "/news/sparkplan-primaplan-pricing/",
     mediaLabel: "Plans",
     tone: "prima",
   },

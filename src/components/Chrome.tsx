@@ -36,6 +36,11 @@ export type PageKey =
   | "odysseus-training-path"
   | "nothing-platform-astra"
   | "nothing-platform-deepseek-1214"
+  | "oxygenveriflow-age-range"
+  | "prima-public-beta"
+  | "prima-beta-test"
+  | "prima-beta-research"
+  | "sparkplan-primaplan-pricing"
   | "progress"
   | "news"
   | "product-releases"
@@ -117,7 +122,7 @@ const NAV: NavEntry[] = [
         links: [
           link(itemLabel("Prima"), siteConfig.productUrl, true),
           pageLink(itemLabel("Thanatos"), "tanatos"),
-          link(itemLabel("OxygenVeriflow"), siteConfig.nothingPlatformUrl, true),
+          link(itemLabel("OxygenVeriflow"), siteConfig.veriflowUrl, true),
           link(itemLabel("OxygenDrop"), siteConfig.dropUrl, true),
           link(itemLabel("OxygenCloud"), siteConfig.cloudUrl, true),
         ],
@@ -150,15 +155,15 @@ const NAV: NavEntry[] = [
       {
         label: itemLabel("产品", "Products"),
         links: [
-          link(itemLabel("OxygenVeriflow"), siteConfig.nothingPlatformUrl, true),
+          link(itemLabel("OxygenVeriflow"), siteConfig.veriflowUrl, true),
           link(itemLabel("Nothing Platform"), siteConfig.nothingPlatformUrl, true),
         ],
       },
       {
         label: itemLabel("解决方案", "Solutions"),
         links: [
-          link(itemLabel("年龄估算算法", "Age estimation"), siteConfig.nothingPlatformUrl, true),
-          link(itemLabel("智能体对抗验证流", "Agent verification"), siteConfig.nothingPlatformUrl, true),
+          link(itemLabel("年龄估算算法", "Age estimation"), "/news/oxygenveriflow-age-range/"),
+          link(itemLabel("智能体对抗验证流", "Agent verification"), siteConfig.veriflowUrl, true),
           link(itemLabel("企业级 LLM API 调用", "Enterprise LLM API"), siteConfig.nothingPlatformUrl, true),
         ],
       },
@@ -240,6 +245,21 @@ function navHref(page: PageKey | undefined, active: PageKey) {
   if (page === "nothing-platform-deepseek-1214") {
     return active === page ? "#top" : "/news/nothing-platform-deepseek-flash-1214/";
   }
+  if (page === "oxygenveriflow-age-range") {
+    return active === page ? "#top" : "/news/oxygenveriflow-age-range/";
+  }
+  if (page === "prima-public-beta") {
+    return active === page ? "#top" : "/news/prima-public-beta/";
+  }
+  if (page === "prima-beta-test") {
+    return active === page ? "#top" : "/news/prima-beta-test/";
+  }
+  if (page === "prima-beta-research") {
+    return active === page ? "#top" : "/news/prima-beta-research/";
+  }
+  if (page === "sparkplan-primaplan-pricing") {
+    return active === page ? "#top" : "/news/sparkplan-primaplan-pricing/";
+  }
   if (page === "product-releases") {
     return active === page ? "#top" : "/news/product-releases/";
   }
@@ -282,6 +302,16 @@ function itemIsCurrent(item: NavItem, active: PageKey) {
             ? "/index/introducing-ariadne/"
           : active === "prima-beta-8"
             ? "/news/prima-beta-8/"
+          : active === "oxygenveriflow-age-range"
+            ? "/news/oxygenveriflow-age-range/"
+          : active === "prima-public-beta"
+            ? "/news/prima-public-beta/"
+          : active === "prima-beta-test"
+            ? "/news/prima-beta-test/"
+          : active === "prima-beta-research"
+            ? "/news/prima-beta-research/"
+          : active === "sparkplan-primaplan-pricing"
+            ? "/news/sparkplan-primaplan-pricing/"
         : `/${active}/`;
   return item.href === path || item.href.startsWith(path);
 }

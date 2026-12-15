@@ -5514,6 +5514,15 @@ input,
   font-weight: 600;
   line-height: 1.04;
 }
+.product-update-page .mnemosyne-hero h1 {
+  max-width: 980px;
+  font-size: clamp(46px, 5.5vw, 72px);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.article-title-nowrap {
+  white-space: nowrap;
+}
 .mnemosyne-hero > p:nth-of-type(2) {
   color: var(--ink-3);
   font-size: .84rem;
@@ -6047,6 +6056,10 @@ ol.mnemosyne-list {
   }
   .mnemosyne-hero h1 {
     font-size: clamp(42px, 13vw, 68px);
+  }
+  .product-update-page .mnemosyne-hero h1 {
+    font-size: clamp(34px, 10vw, 46px);
+    line-height: 1.12;
   }
   .mnemosyne-hero-cover {
     aspect-ratio: 4 / 3;

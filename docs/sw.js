@@ -1,4 +1,4 @@
-const CACHE_NAME = "oxygen-site-v12";
+const CACHE_NAME = "oxygen-site-v13";
 // 页面直接读这条缓存记录，判断「上一次导航到底走没走通网络」
 const OFFLINE_FLAG = "/__offline-state";
 const PRECACHE = [
@@ -32,6 +32,11 @@ const PRECACHE = [
   "/news/prima-beta-8/",
   "/news/nothing-platform-gpt-6-3-astra/",
   "/news/nothing-platform-deepseek-flash-1214/",
+  "/news/oxygenveriflow-age-range/",
+  "/news/prima-public-beta/",
+  "/news/prima-beta-test/",
+  "/news/prima-beta-research/",
+  "/news/sparkplan-primaplan-pricing/",
   "/pricing/",
   "/privacy/",
   "/progress/",

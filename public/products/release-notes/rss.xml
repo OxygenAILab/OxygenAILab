@@ -6,32 +6,60 @@
     <description>OxygenAI 的产品发布、模型接入与能力更新。</description>
     <language>zh-CN</language>
     <item>
+      <title>Nothing Platform 已支持 DeepSeek Flash 1214</title>
+      <link>https://oxygenai.top/news/nothing-platform-deepseek-flash-1214/</link>
+      <guid isPermaLink="false">nothing-platform-deepseek-flash-1214</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0800</pubDate>
+      <description>DeepSeek-V4.1-Flash-1214 已接入 Nothing Platform，并保留 deepseek-flash 别名与开源权重口径。</description>
+    </item>
+    <item>
+      <title>Prima BetaA / BetaB 版本更新公告｜v26.0 Beta 8</title>
+      <link>https://oxygenai.top/news/prima-beta-8/</link>
+      <guid isPermaLink="false">prima-beta-8</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0800</pubDate>
+      <description>Harness 第二代重写、通知中心、额度面板、多端视觉统一、Mnemosyne 与 Thanatos Alpha 6。</description>
+    </item>
+    <item>
       <title>Prima 公测即将开始</title>
-      <link>https://prima.oxygenai.top/</link>
+      <link>https://oxygenai.top/news/prima-public-beta/</link>
       <guid isPermaLink="false">prima-public-beta</guid>
       <pubDate>Fri, 11 Dec 2026 00:00:00 +0800</pubDate>
-      <description>Prima 将进入公开测试阶段，开放真实长任务与 Agent 工作流验证。</description>
+      <description>公测预约已开放，重点验证长任务连续性、工具调用与真实工作流；它不等同于 BetaA/BetaB 测试分支。</description>
     </item>
     <item>
       <title>Nothing Platform (SG) 已支持 GPT 6.3 Astra</title>
-      <link>https://apic.oxygenai.top/</link>
+      <link>https://oxygenai.top/news/nothing-platform-gpt-6-3-astra/</link>
       <guid isPermaLink="false">nothing-platform-astra</guid>
       <pubDate>Fri, 11 Dec 2026 00:00:00 +0800</pubDate>
       <description>Nothing Platform 的 SG 节点现已提供 GPT 6.3 Astra 的模型调用入口。</description>
     </item>
     <item>
       <title>Prima Beta 测试即将开始</title>
-      <link>https://prima.oxygenai.top/</link>
+      <link>https://oxygenai.top/news/prima-beta-test/</link>
       <guid isPermaLink="false">prima-beta-test</guid>
       <pubDate>Sun, 06 Dec 2026 00:00:00 +0800</pubDate>
-      <description>Prima Beta 测试进入准备阶段，后续信息统一在产品官网发布。</description>
+      <description>BetaA 与 BetaB 用受控版本验证 Harness 重构、输入、执行、恢复、多端与模型服务链路。</description>
     </item>
     <item>
       <title>OxygenVeriflow 新增生物年龄区间识别</title>
-      <link>https://apic.oxygenai.top/</link>
+      <link>https://oxygenai.top/news/oxygenveriflow-age-range/</link>
       <guid isPermaLink="false">oxygenveriflow-age-range</guid>
       <pubDate>Mon, 30 Nov 2026 00:00:00 +0800</pubDate>
-      <description>新增面向合规场景的年龄区间识别能力与验证流程。</description>
+      <description>OV-01 在浏览器本地估算年龄区间，服务端只接收派生摘要；结果不是法定年龄或 KYC 结论。</description>
+    </item>
+    <item>
+      <title>Prima Beta 调研持续进行中</title>
+      <link>https://oxygenai.top/news/prima-beta-research/</link>
+      <guid isPermaLink="false">prima-beta-research</guid>
+      <pubDate>Tue, 01 Sep 2026 00:00:00 +0800</pubDate>
+      <description>调研从真实工作出发，记录重复解释、工具切换、等待与失败断点，并转化为产品与研究样本。</description>
+    </item>
+    <item>
+      <title>SparkPlan 与 PrimaPlan 定价公开</title>
+      <link>https://oxygenai.top/news/sparkplan-primaplan-pricing/</link>
+      <guid isPermaLink="false">sparkplan-primaplan-pricing</guid>
+      <pubDate>Tue, 01 Sep 2026 00:00:00 +0800</pubDate>
+      <description>Prima 将 SparkPlan、PrimaPlan 与 Credit+ 的积分、速率、并行限制和媒体倍率放在同一套规则中。</description>
     </item>
   </channel>
 </rss>

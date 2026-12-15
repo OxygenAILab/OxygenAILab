@@ -22,7 +22,7 @@ const items: NewsItem[] = [
       zh: "我们正在邀请真实用户参与 Prima 前期调研，用约 5 分钟描述你的使用习惯、痛点和服务期待。入选用户有机会提前体验产品。",
       en: "We are inviting real users into Prima's early research to spend about five minutes describing usage habits, pain points, and service expectations. Selected users may access the product early.",
     },
-    link: { label: { zh: "参与调研", en: "Join research" }, href: siteConfig.betaUrl, external: true },
+    link: { label: { zh: "阅读全文", en: "Read the article" }, href: "/news/prima-beta-research/", external: false },
   },
   {
     date: "2026-09",
@@ -55,7 +55,7 @@ const items: NewsItem[] = [
       zh: "从免费验证到团队长任务，额度、限速、并行限制与媒体倍率已经整理成完整对照表。正式开通前，方案仍可能微调。",
       en: "Allocation, rate limits, parallel limits, and media multipliers are now in a full comparison table from free validation to team long tasks. Details may still be adjusted before launch.",
     },
-    link: { label: { zh: "查看定价", en: "See pricing" }, href: "https://prima.oxygenai.top/pricing/", external: true },
+    link: { label: { zh: "阅读全文", en: "Read the article" }, href: "/news/sparkplan-primaplan-pricing/", external: false },
   },
   {
     date: "2026-09",

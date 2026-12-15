@@ -10,6 +10,7 @@ export const siteConfig = {
   captchaUrl: "https://captcha.oxygenai.top/",
   dropUrl: "https://drop.oxygenai.top/",
   cloudUrl: "https://cloud.oxygenai.top/",
+  veriflowUrl: "https://veriflow.oxygenai.top/",
   nothingPlatformUrl: "https://apic.oxygenai.top/",
   contactEmail: "contact@oxygenai.top",
   labEmail: "lab@oxygenai.top",

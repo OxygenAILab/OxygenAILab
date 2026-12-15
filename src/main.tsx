@@ -22,6 +22,7 @@ import MnemosyneArticle from "./components/MnemosyneArticle";
 import AriadneArticle from "./components/AriadneArticle";
 import PrimaBeta8Article from "./components/PrimaBeta8Article";
 import OdysseusTrainingPathArticle from "./components/OdysseusTrainingPathArticle";
+import ProductUpdateArticle from "./components/ProductUpdateArticle";
 import {
   AstraAnnouncementArticle,
   DeepSeekFlash1214Article,
@@ -66,6 +67,11 @@ const pageMap: Partial<Record<PageKey, React.ReactNode>> = {
   "odysseus-training-path": <OdysseusTrainingPathArticle />,
   "nothing-platform-astra": <AstraAnnouncementArticle />,
   "nothing-platform-deepseek-1214": <DeepSeekFlash1214Article />,
+  "oxygenveriflow-age-range": <ProductUpdateArticle kind="oxygenveriflow-age-range" />,
+  "prima-public-beta": <ProductUpdateArticle kind="prima-public-beta" />,
+  "prima-beta-test": <ProductUpdateArticle kind="prima-beta-test" />,
+  "prima-beta-research": <ProductUpdateArticle kind="prima-beta-research" />,
+  "sparkplan-primaplan-pricing": <ProductUpdateArticle kind="sparkplan-primaplan-pricing" />,
   progress: <Progress />,
   news: <News />,
   "product-releases": <ProductReleases />,
