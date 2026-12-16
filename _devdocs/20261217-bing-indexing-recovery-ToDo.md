@@ -16,12 +16,24 @@
 - [x] Add the canonical sitemap declaration to both robots files.
 - [x] Add a public IndexNow key and submission script.
 - [x] Add strict server-side 404 handling and canonical host redirects.
-- [ ] Deploy both static sites and Nginx configuration.
-- [ ] Submit all sitemap URLs through IndexNow.
-- [ ] Verify live raw HTML, 404 status, robots, IndexNow key and rendered pages.
+- [x] Deploy both static sites and Nginx configuration.
+- [x] Submit all sitemap URLs through IndexNow.
+- [x] Verify live raw HTML, 404 status, robots, IndexNow key and rendered pages.
 
 ## Verification
 
 - `npm run lint`: passed for both sites.
 - `npm run build`: passed; Oxygen prerendered 40 HTML entries and verified 37 sitemap routes; Prima prerendered 14 entries and verified all 14 sitemap routes.
 - Prima `npm run test:gate`: 9/9 passed.
+- IndexNow accepted 37 Oxygen URLs and 14 Prima URLs with HTTP 202.
+- Live `oxygenai.top` home raw HTML: 33,370 bytes, one H1, 32 paragraphs, JSON-LD and static content.
+- Live Prima home and key product pages expose one H1, static paragraphs and JSON-LD before hydration.
+- Unknown paths on both origins return 404; `www.oxygenai.top` redirects 301 to the apex.
+- Nginx configuration test and OpenResty reload passed.
+
+## Deployment
+
+- Oxygen commit: `2f09c60`.
+- Prima commit: `25009b2`.
+- Oxygen backup SHA-256: `f4c71c641c436ea6b51e64384de05fcc6d683baa18f6dcc97c9167a4d9d87698`.
+- Prima backup SHA-256: `19787f96ffc1b33d25df81b5ad54c750cef50663ee30eb55cca9d21ccdc56b02`.
