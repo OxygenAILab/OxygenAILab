@@ -1,0 +1,141 @@
+{
+  "schema": "prima-software-releases/v1",
+  "generated_at": "2026-12-14T00:00:00+08:00",
+  "releases": [
+    {
+      "version": "v26.0 Beta 8",
+      "build": "1078",
+      "channel": "BetaA / BetaB",
+      "published_at": "2026-12-14",
+      "status": "current",
+      "title": {
+        "zh": "Prima BetaA / BetaB 版本更新公告",
+        "en": "Prima BetaA / BetaB release notes"
+      },
+      "summary": {
+        "zh": "本次版本同时面向 BetaA、BetaB 两条测试分支推送，重点完成 Harness 第二代重构、客户端内置通知与额度、输入框底层重设计、多端视觉统一和模型服务链路优化。",
+        "en": "This release ships to both BetaA and BetaB, with the second-generation Harness rewrite, in-client notifications and usage, a rebuilt composer, cross-platform visual alignment, and model-service improvements."
+      },
+      "release_url": "/news/prima-beta-8/",
+      "changes": [
+        {
+          "title": {
+            "zh": "Harness 第二代重构，轻量起步",
+            "en": "Second-generation Harness rewrite"
+          },
+          "body": {
+            "zh": "前端及配套后端从零重构。为按时交付并开启 BetaB 测试，当前版本只保留 Harness 最核心、最稳定的基础能力，后续按每日提交节奏逐步恢复其余功能。",
+            "en": "The frontend and supporting backend were rebuilt from the ground up. This build keeps the most stable foundational Harness capabilities so BetaB can start on schedule; removed features return through the daily release cadence."
+          },
+          "tickets": [
+            "#0021",
+            "#0008",
+            "#0011",
+            "#0018"
+          ]
+        },
+        {
+          "title": {
+            "zh": "内置通知中心与额度查看",
+            "en": "Built-in notifications and usage"
+          },
+          "body": {
+            "zh": "通知中心并入侧栏，账户剩余额度移入设置页面，不再需要跳转 OxygenAccount WebUI。",
+            "en": "The notification center is available from the sidebar, and account usage now lives in Settings instead of requiring a separate OxygenAccount WebUI visit."
+          },
+          "tickets": [
+            "#0009"
+          ]
+        },
+        {
+          "title": {
+            "zh": "输入框底层结构重设计",
+            "en": "Composer rebuilt from the state layer"
+          },
+          "body": {
+            "zh": "重新梳理输入、编辑、提交、续接等状态，降低长文本与持续推理场景下的状态漂移。",
+            "en": "Input, editing, submission, and continuation state were rebuilt to reduce state drift in long-text and sustained-reasoning work."
+          },
+          "tickets": [
+            "#0015"
+          ]
+        },
+        {
+          "title": {
+            "zh": "定时任务模块临时下线",
+            "en": "Scheduled tasks temporarily paused"
+          },
+          "body": {
+            "zh": "定时任务仍存在未解决的稳定性缺陷，本版本暂时移除该模块，修复和回归测试完成后单独恢复。",
+            "en": "Scheduled tasks still have unresolved stability defects. The module is removed from this build and will return in a separate release after repair and regression testing."
+          },
+          "tickets": [
+            "#0003"
+          ]
+        },
+        {
+          "title": {
+            "zh": "多端视觉统一",
+            "en": "One visual system across platforms"
+          },
+          "body": {
+            "zh": "移动端已验证的设计语言、布局范式和组件风格同步到桌面端，统一两条端的视觉体系。",
+            "en": "The design language, layout patterns, and component styling proven on mobile now carry through to desktop."
+          },
+          "tickets": []
+        },
+        {
+          "title": {
+            "zh": "模型服务链路与长上下文优化",
+            "en": "Lighter model-service and long-context path"
+          },
+          "body": {
+            "zh": "同步 Nothing Platform 上游更新，在无需触发上下文压缩时降低长对话与长上下文的传输和处理开销。",
+            "en": "Nothing Platform upstream changes reduce transport and processing overhead for long conversations when context compression is not required."
+          },
+          "tickets": []
+        },
+        {
+          "title": {
+            "zh": "StreamingMemo 升级为 Mnemosyne",
+            "en": "StreamingMemo becomes Mnemosyne"
+          },
+          "body": {
+            "zh": "原 StreamingMemo 记忆模块停止对外服务，全新的 Mnemosyne 记忆体系正式接替。",
+            "en": "StreamingMemo is retired, with the new Mnemosyne memory system taking over."
+          },
+          "tickets": [],
+          "links": [
+            {
+              "label": {
+                "zh": "隆重介绍 Mnemosyne 技术",
+                "en": "Introducing Mnemosyne"
+              },
+              "href": "/index/introducing-mnemosyne/"
+            }
+          ]
+        },
+        {
+          "title": {
+            "zh": "Thanatos Preview Alpha 6 灰度开放",
+            "en": "Thanatos Preview Alpha 6 enters gradual rollout"
+          },
+          "body": {
+            "zh": "Thanatos 实验模型的 Preview Alpha 6 开启灰度放量，面向指定测试用户开放。",
+            "en": "Preview Alpha 6 of the Thanatos experimental model is rolling out gradually to selected testers."
+          },
+          "tickets": [],
+          "links": [
+            {
+              "label": {
+                "zh": "Clio · Thanatos 技术介绍",
+                "en": "Clio · Thanatos introduction"
+              },
+              "href": "/index/introducing-clio-tanatos/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
