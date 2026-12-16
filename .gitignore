@@ -1,5 +1,6 @@
 node_modules/
 dist/
+.seo-ssr/
 *.tsbuildinfo
 .env
 .env.*
