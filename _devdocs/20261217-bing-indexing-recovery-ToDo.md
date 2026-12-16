@@ -37,3 +37,9 @@
 - Prima commit: `25009b2`.
 - Oxygen backup SHA-256: `f4c71c641c436ea6b51e64384de05fcc6d683baa18f6dcc97c9167a4d9d87698`.
 - Prima backup SHA-256: `19787f96ffc1b33d25df81b5ad54c750cef50663ee30eb55cca9d21ccdc56b02`.
+
+## Remaining external state
+
+- Bing still returned no official results immediately after IndexNow submission; crawler recrawl and index rebuild are asynchronous.
+- No `BingSiteAuth.xml` or `msvalidate.01` value exists in the repositories, so the authenticated Bing Webmaster panel cannot be inspected without the owner's Microsoft/Bing session.
+- The current `CLOUDFLARE_API_TOKEN` cannot access the `oxygenai.top` zone (cache purge returned 401). Origin and cache-busted robots files are correct; the previously cached edge copy expires on its original four-hour TTL unless a purge-capable token is supplied.
